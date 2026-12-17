@@ -8,6 +8,7 @@ matriz, /docs quebrado pela CSP e rota crua no log de auditoria.
 
 import logging
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 from fastapi.testclient import TestClient
@@ -111,10 +112,25 @@ def test_docs_funciona_com_csp_propria_e_resto_estrito():
     docs = c.get("/docs")
     assert docs.status_code == 200
     assert "swagger" in docs.text.lower()
+
+    # Parse da CSP por diretiva/token (nunca substring de URL — CodeQL
+    # py/incomplete-url-substring-sanitization): a origem permitida tem de
+    # ser exatamente scheme=https + host=cdn.jsdelivr.net, sem caminho.
+    def origens(csp: str) -> set[tuple[str, str]]:
+        achadas = set()
+        for diretiva in csp.split(";"):
+            for token in diretiva.split()[1:]:
+                parsed = urlparse(token)
+                if parsed.hostname:
+                    achadas.add((parsed.scheme, parsed.hostname))
+                    assert parsed.path in ("", "/"), token
+        return achadas
+
     csp = docs.headers["content-security-policy"]
-    assert "https://cdn.jsdelivr.net" in csp and "frame-ancestors 'none'" in csp
+    assert origens(csp) == {("https", "cdn.jsdelivr.net")}
+    assert "frame-ancestors 'none'" in csp
     assert c.get("/health").headers["content-security-policy"].startswith("default-src 'none';")
-    assert "cdn.jsdelivr" not in c.get("/v1/ufs").headers["content-security-policy"]
+    assert origens(c.get("/v1/ufs").headers["content-security-policy"]) == set()
 
 
 def test_matriz_sem_na_indevido_iast_pentest():

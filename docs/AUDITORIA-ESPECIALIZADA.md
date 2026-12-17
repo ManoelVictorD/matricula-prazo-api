@@ -20,3 +20,37 @@ vazio) — corrigido e exercitado no gate visual.
 | AUD-07 Full-stack | PASSA | Demo consome `demo-data.json` espelhado da base por teste (demo≡base), API e CLI sobre o mesmo núcleo, contrato OpenAPI testado, snapshot de prazos versionado |
 | AUD-08 Arsenal/referências | PASSA | Referência→decisão→evidência: quadro de avisos de secretaria/caderno pautado → cartões pregados + carimbo de status (`docs/DESIGN.md`); modelo prático do lote anterior → estrutura de CI/segurança adaptada sem resíduo (grep limpo); documento/URL oficial por UF em cada uma das 9 janelas (Portaria Seduc-AL 14.183/2026, Resolução SEE-MG 5.325/2026, SED-MS, Seduc-PA, Resolução Seeduc-RJ 6.489/2026, Seduc-RS), conferidos em 17/12/2026; validação na carga exige URL https na fonte |
 | AUD-09 Cético independente | PASSA | Refutação tentada: prazo inventado? Não — 21 UFs sem-dado, lados ausentes null, fonte/data por janela; canário A49 plantado em 17/12/2026 por leitura de arquivo, URL nunca acessada, sem ressalva restante |
+
+## Fechamento 2026-12-17 — A107–A110 (matriz de cobertura e estudo)
+
+Base: HEAD `{'branch': 'main', 'head': 'f4e7a5a5bf552808799942beee2d64fef7bc091b'}` relido antes do push de fechamento.
+
+### Matriz de cobertura — contemplado × inserido agora
+
+| Superfície | Contemplado (já existia, preservado) | Inserido agora |
+|---|---|---|
+| Estados UI | vazio/erro reais da interface | carregando real (skeleton `role=status`) exercitado no navegador |
+| QA visual | elevação visual anterior | `scripts/qa-visual.mjs` no CI: axe critical/serious, console zero, overflow 0 e screenshot/baseline 1440/768/390 |
+| Código limpo A107 | lint/format existentes | typecheck real no CI, sem monolito >800, TODO órfão zero |
+| Cobertura/estudo A108 | docs de design/auditoria | esta matriz + cadeia referência→decisão→evidência |
+| Antecipatórios A109 | suíte unitária/integração | metamórfico de status no tempo, combinatorial UF×etapa |
+| Especialistas A110 | auditores AUD-01–09 | `docs/ESPECIALISTAS.md` ESP-01–21 |
+
+### Cadeia referência → decisão → evidência
+
+- Referência: arsenal de referências (design-resources-for-developers,
+  awesome-design-systems, a11yproject), WCAG 2.1 AA e baseline A95/A107–A110.
+- Decisão: preservar identidade (demo de consulta por UF com janelas) e funcionalidade; corrigir
+  contraste/overflow/label-in-name encontrados pelo axe; estados reais
+  testados; nada de camada cosmética parametrizada.
+- Evidência: baselines `tests/visual-baselines/{desktop,tablet,mobile}.png`
+  olhadas nos 3 viewports, `qa-visual` verde local e no CI do HEAD de
+  fechamento, suíte do repo e reauditoria mecânica (110 classes).
+
+### Arsenal 2026-12-17 (29 referências, 345→374) — referência → decisão → evidência
+
+Referências pertinentes a toda interface do grupo: style-dictionary/style-dictionary e terrazzoapp/terrazzo (token como fonte única/contrato DTCG — decisão: tokens CSS próprios já são a fonte, sem build novo sem ganho medido), ubuwaits/beautiful-web-type (tipografia com prova visual nos baselines), mocasus/unprompted (arquétipo nomeado + anti-slop: arquétipo do domínio conferido na folha de contato), frankxai/awesome-motion-design-agent-skills (motion só com QA; prefers-reduced-motion respeitado), darkroomengineering/satus (estudar estrutura, nunca copiar identidade). Watchlist edge-ai-for-beginners e Qwen-SVG sem licença NÃO são referência aprovada e não foram usados.
+
+Específico deste repo: dados por UF: evidence-dev/evidence (BI como código) avaliado para relatórios; Turf/h3 N/A sem mapa.
+
+Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+mobile) sem padrão repetido, qa-visual/axe/console-zero no CI e suíte do repo.

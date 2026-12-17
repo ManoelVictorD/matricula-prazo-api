@@ -16,3 +16,4 @@ htmlcov/
 !.env.example
 .DS_Store
 Thumbs.db
+visual-actual/

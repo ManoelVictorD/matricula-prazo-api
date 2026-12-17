@@ -1,0 +1,7 @@
+{
+  "serve": "demo",
+  "base": "/",
+  "tools": "tools-axe",
+  "maxDiff": 0.08,
+  "estados": "matricula-prazo-api"
+}
