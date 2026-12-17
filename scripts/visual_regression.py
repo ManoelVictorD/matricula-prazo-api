@@ -148,6 +148,9 @@ def main() -> int:
                         f"diff {ratio:.4%} (teto {MAX_DIFF_RATIO:.0%})"
                     )
                     if ratio > MAX_DIFF_RATIO:
+                        # Captura do ambiente que reprovou vira artefato do
+                        # CI: baseline nova só após revisão visual dela.
+                        (baselines / f"atual-{nome}.png").write_bytes(captura)
                         falhas.append(f"{nome}: diff {ratio:.2%} acima do teto")
                 # Estado vazio: MG confirmada, etapa inscrição não existe nela.
                 pagina.select_option("#uf", "MG")

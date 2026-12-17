@@ -222,6 +222,13 @@ jobs:
         run: |
           npm ci --prefix tools-axe
           python scripts/visual_regression.py
+      - name: Capturas que reprovaram na regressão visual (revisão da baseline)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-atual-matricula
+          path: tests/visual-baselines/atual-*.png
+          if-no-files-found: ignore
 
   trivy:
     name: Trivy (filesystem + imagem Docker)
