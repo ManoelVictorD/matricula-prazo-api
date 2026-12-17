@@ -4,8 +4,8 @@
     {
       "nome": "urgencia-critica-2-dias",
       "arquivo": "src/matricula_prazo_api/core/matricula.py",
-      "de": "urgencia = \"critica\" if dias_para_fechar is not None and dias_para_fechar <= 2 else (\n            \"alta\" if dias_para_fechar is not None and dias_para_fechar <= 7 else \"normal\"\n        )\n    elif fim:",
-      "para": "urgencia = \"critica\" if dias_para_fechar is not None and dias_para_fechar < 2 else (\n            \"alta\" if dias_para_fechar is not None and dias_para_fechar <= 7 else \"normal\"\n        )\n    elif fim:",
+      "de": "        status = \"aberta\"\n        urgencia = (\n            \"critica\"\n            if dias_para_fechar is not None and dias_para_fechar <= 2",
+      "para": "        status = \"aberta\"\n        urgencia = (\n            \"critica\"\n            if dias_para_fechar is not None and dias_para_fechar < 2",
       "comando": [
         "{python}",
         "-m",
