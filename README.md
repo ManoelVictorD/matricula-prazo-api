@@ -85,7 +85,7 @@ pip-audit, Gitleaks, TruffleHog, Semgrep, CodeQL, Trivy, ZAP, Scorecard, fuzz, S
 console silencioso da demo. Ver `THREAT-MODEL.md`, `docs/MATRIZ-TESTES.md`,
 `docs/DESIGN.md`, `docs/AUDITORIA-NASCIMENTO.md` e `docs/INCIDENT-RESPONSE.md`.
 
-- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/about/traffic/fgjtgl65sing6qvm25idtvl5r/payments.js —
+- **Canary token (A49) plantado em 17/12/2026:** https://fgjtgl65sing6qvm25idtvl5r.canarytokens.com/ —
   tripwire de detecção (web bug, memo conforme o repositório); se
   alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
   acessada por nós; a trava `canary-trava` confere a presença aqui e

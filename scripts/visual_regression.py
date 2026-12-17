@@ -110,19 +110,27 @@ def main() -> int:
                     falhas.append(f"{nome}: axe {violacoes}")
                 pagina.evaluate(
                     """() => { const s = document.createElement('style');
-                      s.textContent = '::-webkit-scrollbar{display:none!important}html{scrollbar-width:none!important}';
+                      s.textContent = '::-webkit-scrollbar{display:none!important}'
+                        + 'html{scrollbar-width:none!important}';
                       document.head.append(s); }"""
                 )
-                pagina.evaluate("window.scrollTo(0, 0); document.activeElement && document.activeElement.blur()")
+                pagina.evaluate(
+                    "window.scrollTo(0, 0);"
+                    " document.activeElement && document.activeElement.blur()"
+                )
                 pagina.wait_for_timeout(150)
                 captura = pagina.screenshot()
                 destino = baselines / f"{nome}.png"
                 if args.atualizar_baselines or not destino.exists():
                     destino.write_bytes(captura)
-                    print(f"baseline visual {nome} {'atualizada' if args.atualizar_baselines else 'criada'}")
+                    acao = "atualizada" if args.atualizar_baselines else "criada"
+                    print(f"baseline visual {nome} {acao}")
                 else:
                     ratio = _diff_ratio(captura, destino.read_bytes())
-                    print(f"regressão visual {nome} {largura}x{altura}: diff {ratio:.4%} (teto {MAX_DIFF_RATIO:.0%})")
+                    print(
+                        f"regressão visual {nome} {largura}x{altura}: "
+                        f"diff {ratio:.4%} (teto {MAX_DIFF_RATIO:.0%})"
+                    )
                     if ratio > MAX_DIFF_RATIO:
                         falhas.append(f"{nome}: diff {ratio:.2%} acima do teto")
                 # Estado vazio: MG confirmada, etapa inscrição não existe nela.
@@ -140,7 +148,10 @@ def main() -> int:
     if falhas:
         print("VISUAL/AXE REPROVADO: " + "; ".join(falhas))
         return 1
-    print("OK: axe 0 critical/serious, regressão visual 3 viewports dentro da baseline, estados carregando/vazio exercitados.")
+    print(
+        "OK: axe 0 critical/serious, regressão visual 3 viewports "
+        "dentro da baseline, estados carregando/vazio exercitados."
+    )
     return 0
 
 
