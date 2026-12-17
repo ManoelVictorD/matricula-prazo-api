@@ -1,5 +1,9 @@
 # Changelog
 
+## Fechamento da quíntupla — 2026-12-17 (complemento)
+
+- Fonte validada por URL parseada (scheme https + hostname) e `docs/ARSENAL-2026-12-17.md` (referência→decisão→evidência, A105/A108).
+
 ## 1.0.2 — 2026-12-17
 
 - Correções da auditoria quíntupla (passadas 3/4): documento/URL oficial por UF nas 9 janelas (AUD-08), fail-closed para todo apelido de produção e ambiente desconhecido, rate limit token bucket O(1) sem despejo cobrindo /, /docs e /openapi.json, matriz sem N/A indevido de IAST/pentest, /docs com CSP própria e log de auditoria sem texto da URL. Regressões em `tests/test_auditoria_quintupla_17_12.py`.

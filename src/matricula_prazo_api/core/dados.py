@@ -13,6 +13,7 @@ import os
 from datetime import date
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 _CACHE: dict[str, Any] | None = None
 
@@ -34,7 +35,11 @@ def _validar_janela(uf: str, janela: Any, etapas_conhecidas: frozenset[str] = fr
         raise ValueError(f"janela {uf} com etapa desconhecida: {janela['etapa']!r}")
     # Proveniência rastreável (AUD-08): fonte sem URL oficial não é
     # auditável — rótulo genérico não entra na base.
-    if "https://" not in janela["fonte"]:
+    urls = [tok.strip("()[]<>\"',;") for tok in janela["fonte"].split() if "://" in tok]
+    if not any(
+        (u := urlparse(tok)).scheme == "https" and bool(u.hostname) and "." in u.hostname
+        for tok in urls
+    ):
         raise ValueError(f"janela {uf}/{janela['etapa']} sem URL https na fonte")
     if not isinstance(janela.get("documentos"), list) or not janela["documentos"]:
         raise ValueError(f"janela {uf}/{janela.get('etapa')} sem documentos")

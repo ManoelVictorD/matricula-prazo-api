@@ -127,7 +127,8 @@ def test_docs_funciona_com_csp_propria_e_resto_estrito():
         return achadas
 
     csp = docs.headers["content-security-policy"]
-    assert origens(csp) == {("https", "cdn.jsdelivr.net")}
+    # jsdelivr (script/style do Swagger) + tiangolo (favicon), nada alem.
+    assert origens(csp) == {("https", "cdn.jsdelivr.net"), ("https", "fastapi.tiangolo.com")}
     assert "frame-ancestors 'none'" in csp
     assert c.get("/health").headers["content-security-policy"].startswith("default-src 'none';")
     assert origens(c.get("/v1/ufs").headers["content-security-policy"]) == set()
