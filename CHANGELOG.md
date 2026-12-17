@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- Canário A49 plantado (README + THREAT-MODEL, URL nunca acessada); axe-core real e regressão visual com baselines no CI; estados carregando/vazio (vazio UF×etapa corrigido); auditoria especializada AUD-01–09 em `docs/AUDITORIA-ESPECIALIZADA.md`.
+
 ## 1.0.0 — 2026-12-17
 
 - Nascimento do projeto (lote GitHub 17/12/2026, APIs): prazos de matrícula 2027 por UF

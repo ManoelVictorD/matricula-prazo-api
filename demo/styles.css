@@ -72,3 +72,11 @@ footer{padding-top:14px;padding-bottom:34px;color:var(--tinta-fraca);font-style:
   form{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){*{transform:none!important}}
+
+/* Estados (A95): carregando com skeleton de cartão (sem salto de
+   layout) e vazio com próxima ação. */
+.estado-carregando{color:var(--tinta-fraca)}
+.skeleton{border-radius:4px;background:var(--pauta)}
+.skeleton-cartao{height:9rem;margin-bottom:12px;animation:skeleton-pulso 1.2s ease-in-out infinite alternate}
+@keyframes skeleton-pulso{from{opacity:.45}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.skeleton-cartao{animation:none}}

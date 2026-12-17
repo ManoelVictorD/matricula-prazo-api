@@ -64,6 +64,9 @@ function renderizar() {
       (j) => !etapa || j.etapa === etapa || (j.etapas_alias || []).includes(etapa));
     if (etapa && !uf && item.status_dado !== "confirmado") continue;
     if (etapa && item.status_dado === "confirmado" && visiveis.length === 0) continue;
+    // UF confirmada sem janela da etapa: estado vazio com próxima
+    // ação, nunca cartão vazio fingindo aviso.
+    if (uf && etapa && visiveis.length === 0) continue;
     const cartao = el("article", "cartao" + (item.status_dado === "confirmado" ? "" : " sem-dado"));
     cartao.appendChild(el("div", "sigla", item.uf + " · " + item.status_dado.replaceAll("-", " ")));
     cartao.appendChild(el("h3", "", item.nome));
@@ -79,6 +82,7 @@ function renderizar() {
     cartoes++;
   }
   $("vazio").hidden = cartoes > 0;
+  quadro.setAttribute("aria-busy", "false");
   $("resumo").textContent = cartoes + " UF(s) no quadro · " + janelas +
     " janela(s) com fonte · referência " + formatarData(referencia) + ".";
 }
@@ -110,6 +114,8 @@ async function iniciar() {
     if (!resposta.ok) throw new Error("demo-data.json indisponível");
     DADOS = await resposta.json();
   } catch (erro) {
+    $("quadro").setAttribute("aria-busy", "false");
+    $("quadro").replaceChildren();
     $("erro").textContent = "Não consegui carregar os dados do quadro. Recarregue a página.";
     return;
   }

@@ -38,3 +38,13 @@ def test_demo_identidade_propria():
     assert "#1E3A6E" in css and "#B3271E" in css and "#F2B705" in css
     for proibida in ("#0A1628", "#00D4B8", "#FFB020", "#7A1E2B"):
         assert proibida not in css
+
+
+def test_demo_estados_carregando_vazio_erro():
+    html = (DEMO / "index.html").read_text(encoding="utf-8")
+    js = (DEMO / "app.js").read_text(encoding="utf-8")
+    assert 'data-estado="carregando"' in html and 'aria-busy="true"' in html
+    assert "skeleton-cartao" in html
+    assert 'data-estado="vazio"' in html and "Troque a UF ou a etapa" in html
+    assert 'setAttribute("aria-busy", "false")' in js
+    assert 'role="alert"' in html  # erro com recuperação (recarregar/trocar filtro)

@@ -20,8 +20,8 @@ UF/etapa. Nunca a paleta Armadaine (`#0A1628`/`#00D4B8`/`#FFB020`).
 
 Tipografia: Georgia (serifa de caderno) para texto, Verdana para rótulos/carimbo.
 Cartões levemente rotacionados como aviso pregado; carimbo de status rotacionado no
-canto (ABERTA / ABRE EM Nd / ENCERRADA / SEM DADO CONFIRMADO). Estados: carregando
-(quadro vazio até o fetch), erro de carga com mensagem recuperável, vazio de filtro,
+canto (ABERTA / ABRE EM Nd / ENCERRADA / SEM DADO CONFIRMADO). Estados: carregando (skeleton de cartão com aria-busy até o fetch,
+sem salto de layout), erro de carga com mensagem recuperável, vazio de filtro UF×etapa com próxima ação,
 sem-dado por UF e extremo (todas as 27 UFs). Acessibilidade: HTML semântico, labels
 ligados, foco visível, `prefers-reduced-motion` remove rotações, contraste tinta/papel
 acima de 7:1. UI em arquivos únicos abaixo do teto (index 72, styles 74, app 130 linhas).

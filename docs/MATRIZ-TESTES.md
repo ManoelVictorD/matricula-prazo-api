@@ -11,8 +11,8 @@ superfície inexistente — nunca por improbabilidade.
 | 4 | Contrato/API | OpenAPI testado ligado e desligado; rotas conferidas no spec |
 | 5 | Sistema | CLI e API devolvem a mesma janela MG 28/12/2026–15/01/2027 |
 | 6 | E2E/UI | Demo no Chromium headless (console_check) clicando exemplos e buscando |
-| 7 | Acessibilidade | HTML semântico, labels, foco visível, contraste; axe rodado na construção (ver AUDITORIA-NASCIMENTO) |
-| 8 | Visual/regressão | Screenshots em 3 viewports olhados na construção; identidade por teste |
+| 7 | Acessibilidade | Axe-core real no Chromium 0 critical/serious nos 3 viewports (scripts/visual_regression.py + tools-axe no CI); HTML semântico, labels, foco visível, contraste |
+| 8 | Visual/regressão | Regressão visual com baselines versionadas (tests/visual-baselines/, referência fixada) nos 3 viewports no CI + screenshots olhados; identidade por teste |
 | 9 | Performance | p95 do motor com orçamento de 500 ms em teste; demo sem recurso externo |
 | 10 | Carga | Rate limit por IP testado (429) |
 | 11 | Estresse | Teto de corpo (413), listas fechadas de UF/etapa, referência fora do intervalo |

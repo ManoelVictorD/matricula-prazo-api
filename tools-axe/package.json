@@ -1,0 +1,10 @@
+{
+  "name": "matricula-prazo-api-tools-axe",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ferramentas de teste axe-core do gate visual da demo (lockfile versionado, npm ci).",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "jsdom": "27.4.0"
+  }
+}

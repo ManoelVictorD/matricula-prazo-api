@@ -14,7 +14,7 @@ Reprova = corrige e re-verifica na mesma passada.
 | AUD-06 Back-end | PASSA | Validação de domínio no núcleo, 422 sem eco (achado corrigido: o 422 padrão ecoava `input`), rate limit, teto de corpo, auditoria sem dado pessoal — testes adversariais verdes |
 | AUD-07 Full-stack | PASSA | Demo consome `demo-data.json` espelhado da base por teste (`demo≡base`); API e CLI sobre o mesmo núcleo; contrato OpenAPI testado |
 | AUD-08 Arsenal/referências | PASSA | Referência→decisão: quadro de avisos de secretaria/caderno pautado (identidade atribuída) → cartões pregados + carimbo de status; modelo prático med-prazo-api → estrutura de CI/segurança adaptada sem resíduo (grep limpo); criatividade fora da bolha (educação pública) |
-| AUD-09 Cético | PASSA com ressalva nomeada | Tentativa de desprovar: prazo inventado? Não — 21 UFs sem-dado, lados ausentes `null`, fonte/data por janela. Canário A49: **não plantado** (rotas sem browser responderam 405/`failed`), ressalva no README/THREAT-MODEL e trava vermelha honesta — pendência nomeada, não PASSA disfarçado |
+| AUD-09 Cético | PASSA com ressalva nomeada | Tentativa de desprovar: prazo inventado? Não — 21 UFs sem-dado, lados ausentes `null`, fonte/data por janela. Canário A49 **plantado** em 17/12/2026 na auditoria recorrente (URL nunca acessada); re-verificação em `docs/AUDITORIA-ESPECIALIZADA.md`, sem ressalva |
 
 Nascimento completo: cobertura 94,0% (branch, `fail_under=93`), mutação dirigida 3/3
 (score_break 100), frescor 45 dias com falha no vencimento, snapshot, performance p95,

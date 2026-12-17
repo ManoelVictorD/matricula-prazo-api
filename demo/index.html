@@ -52,8 +52,8 @@
 
   <section aria-labelledby="titulo-quadro">
     <h2 id="titulo-quadro" class="titulo-quadro">Avisos por estado</h2>
-    <div id="quadro" class="quadro"></div>
-    <p id="vazio" class="vazio" hidden>Nenhum aviso para esse filtro. Troque a UF ou a etapa — ou
+    <div id="quadro" class="quadro" aria-busy="true"><article class="cartao estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-cartao" aria-hidden="true"></div><p>Carregando os avisos do quadro…</p></article></div>
+    <p id="vazio" class="vazio" data-estado="vazio" hidden>Nenhum aviso para esse filtro. Troque a UF ou a etapa — ou
     confira direto na secretaria estadual de Educação.</p>
   </section>
 

@@ -187,7 +187,7 @@ jobs:
           online-audits: false
 
   console-check-demo:
-    name: Console silencioso na demo (A39)
+    name: Console silencioso + axe + regressão visual na demo (A39/A84/A85)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -215,6 +215,12 @@ jobs:
         env:
           CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
         run: python scripts/console_check.py
+      - name: Axe + regressão visual 3 viewports (A84/A85)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: |
+          npm ci --prefix tools-axe
+          python scripts/visual_regression.py
 
   trivy:
     name: Trivy (filesystem + imagem Docker)

@@ -39,10 +39,10 @@ Sem banco, sem login de usuário final, sem dado pessoal. O ativo crítico é a
 - **A63** — CI bloqueante completo (SAST, SCA, secret scan, fuzz, mutação, cobertura).
 - **A64** — resposta a incidente documentada (`docs/INCIDENT-RESPONSE.md`) e PVR habilitado.
 
-## Ressalva A49 (canário)
+## Canário (A49)
 
-Tentativas de geração sem browser em 17/12/2026: `POST canarytokens.org/generate`
-respondeu 405 (Method Not Allowed) e a rota de API respondeu `failed`. Nenhuma URL foi
-obtida, reutilizada, inventada ou acessada. A trava `canary-trava` permanece vermelha
-honesta até o plantio pelo mantenedor, quando a URL idêntica entra neste arquivo e no
-README. Ressalva não é cumprimento: é pendência nomeada com prova da tentativa.
+- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/about/traffic/fgjtgl65sing6qvm25idtvl5r/payments.js —
+  tripwire de detecção (web bug, memo conforme o repositório); se
+  alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
+  acessada por nós; a trava `canary-trava` confere a presença aqui e
+  no README sem acessar a URL.
