@@ -58,7 +58,9 @@ input,select{font:inherit;font-family:Verdana,sans-serif;padding:9px 10px;border
 .janela h4{margin:0 0 4px;font-size:1rem}
 .janela p{margin:3px 0;line-height:1.45;font-size:.95rem}
 .prazo{font-weight:700}
-.fonte{font-size:.82rem;color:var(--tinta-fraca);font-style:italic}
+/* overflow-wrap: a fonte traz URL oficial longa (AUD-08) — sem quebra,
+   ela estoura a largura em tablet/mobile (regressão visual 17/12). */
+.fonte{font-size:.82rem;color:var(--tinta-fraca);font-style:italic;overflow-wrap:anywhere}
 .janela ul{margin:6px 0;padding-left:20px;line-height:1.45;font-size:.92rem}
 .nota{font-style:italic;line-height:1.5}
 .vazio{background:#FFF3D6;border:1px dashed var(--etiqueta);padding:16px 20px;border-radius:4px}
