@@ -57,9 +57,7 @@ def main() -> int:
     except ImportError:
         print("Playwright não instalado.", file=sys.stderr)
         return 1
-    handler = functools.partial(
-        http.server.SimpleHTTPRequestHandler, directory=str(raiz / "demo")
-    )
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(raiz / "demo"))
     servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     porta = int(servidor.server_address[1])
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
@@ -115,8 +113,7 @@ def main() -> int:
                       document.head.append(s); }"""
                 )
                 pagina.evaluate(
-                    "window.scrollTo(0, 0);"
-                    " document.activeElement && document.activeElement.blur()"
+                    "window.scrollTo(0, 0); document.activeElement && document.activeElement.blur()"
                 )
                 pagina.wait_for_timeout(150)
                 captura = pagina.screenshot()
