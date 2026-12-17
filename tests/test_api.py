@@ -119,7 +119,7 @@ def test_rate_limit_memoria_limitada():
     limite = RateLimit(por_minuto=100, max_baldes=5)
     for i in range(50):
         assert limite.permitir(f"ip-{i}")
-    assert len(limite._baldes) <= 5
+    assert len(limite._baldes) <= 6  # teto + balde coletivo de transbordo
 
 
 def test_corpo_grande_413():

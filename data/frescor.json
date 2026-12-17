@@ -1,6 +1,6 @@
 {
   "atualizado_em": "2026-12-17",
   "validade_dias": 45,
-  "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 (data/prazos-matricula.json, atualizado_em 2026-12-17)",
+  "fonte": "Documentos/URLs oficiais por UF em data/prazos-matricula.json (conferidos em 17/12/2026)",
   "natureza": "janelas públicas de matrícula 2027 com fonte e data por janela; validade curta porque o calendário fecha em janeiro/2027"
 }

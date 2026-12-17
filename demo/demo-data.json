@@ -1,8 +1,8 @@
 {
-  "versao_dados": "2026.12.17-1",
+  "versao_dados": "2026.12.17-2",
   "atualizado_em": "2026-12-17",
   "ano_letivo": 2027,
-  "natureza": "Calendários públicos de matrícula 2027 das redes estaduais, com fonte e data por janela; UF sem fonte fica marcada sem-dado-confirmado, nunca com prazo inventado.",
+  "natureza": "Calendários públicos de matrícula 2027 das redes estaduais, com documento/URL oficial e data por janela; UF sem fonte fica marcada sem-dado-confirmado, nunca com prazo inventado.",
   "fonte_dor": "Não existe calendário nacional de matrícula: cada UF tem sistema, etapa e prazo próprios e quem perde a confirmação perde a vaga (secretarias estaduais, dezembro de 2026).",
   "metodologia_resumo": "Cada janela guarda etapa, início/fim (null quando a fonte só confirma um lado), sistema oficial, documentos usuais com ressalva, fonte e data da fonte. Status é calculado contra a data de referência; nenhuma data é estimada.",
   "etapas": [
@@ -53,7 +53,7 @@
           "rotulo": "Pré-matrícula",
           "inicio": "2026-12-12",
           "fim": "2026-12-30",
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Matrícula On-line — Seduc-AL (matriculaonline.al.gov.br)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -61,8 +61,8 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
-          "data_fonte": "2026-12-15",
+          "fonte": "Seduc-AL — Portaria/SEDUC nº 14.183/2026 (calendário de matrículas 2027, Diário Oficial de 19/11/2026) e calendário oficial da Matrícula On-line, conferidos em 17/12/2026: https://www.matriculaonline.al.gov.br/calendario?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
+          "data_fonte": "2026-11-19",
           "observacao": ""
         }
       ]
@@ -141,7 +141,7 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "fonte": "SEE-MG — Resolução SEE nº 5.325/2026 (cadastro e matrícula Sucem 2027) e notícia oficial de 15/12/2026, conferidas em 17/12/2026: https://www.educacao.mg.gov.br/governo-de-minas-divulga-resultado-do-cadastramento-escolar-para-estudantes-inscritos-no-sucem-2027/",
           "data_fonte": "2026-12-15",
           "observacao": "Divulgação do resultado do cadastro."
         },
@@ -150,7 +150,7 @@
           "rotulo": "Matrícula (confirmação presencial)",
           "inicio": "2026-12-28",
           "fim": "2027-01-15",
-          "sistema_oficial": "Sucem — SEE-MG",
+          "sistema_oficial": "Sucem (Sistema Único de Cadastro e Encaminhamento para Matrícula) — SEE-MG",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -158,7 +158,7 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "fonte": "SEE-MG — Resolução SEE nº 5.325/2026 (cadastro e matrícula Sucem 2027) e notícia oficial de 15/12/2026, conferidas em 17/12/2026: https://www.educacao.mg.gov.br/governo-de-minas-divulga-resultado-do-cadastramento-escolar-para-estudantes-inscritos-no-sucem-2027/",
           "data_fonte": "2026-12-15",
           "observacao": "Perder a confirmação no prazo perde a vaga encaminhada."
         }
@@ -172,9 +172,9 @@
         {
           "etapa": "pre-matricula",
           "rotulo": "Pré-matrícula",
-          "inicio": null,
+          "inicio": "2026-11-09",
           "fim": "2027-01-06",
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Matrícula Digital — SED-MS (matriculadigital.ms.gov.br)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -182,9 +182,9 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
-          "data_fonte": "2026-12-15",
-          "observacao": "Pré-matrícula até 06/01/2027; início não confirmado na fonte."
+          "fonte": "SED-MS — Agência de Notícias do Governo de MS, notícia da abertura da pré-matrícula da Rede Estadual 2027 (início em 09/11/2026, até 06/01/2027), conferida em 17/12/2026: https://agenciadenoticias.ms.gov.br/periodo-de-pre-matriculas-da-rede-estadual-de-ensino-comeca-na-proxima-segunda-feira/",
+          "data_fonte": "2026-11-09",
+          "observacao": "Pré-matrícula de 09/11/2026 a 06/01/2027 para novos estudantes e mudança de unidade."
         }
       ]
     },
@@ -205,7 +205,7 @@
           "rotulo": "Rematrícula",
           "inicio": "2026-12-16",
           "fim": "2026-12-23",
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Portal de Matrículas — Seduc-PA (matriculas.pa.gov.br)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -213,7 +213,7 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "fonte": "Seduc-PA — notícia oficial de 15/12/2026 com o calendário de matrículas 2027 da rede estadual, conferida em 17/12/2026: https://www.seduc.pa.gov.br/noticia/14907-seduc-divulga-calendario-de-matriculas-para-2027-com-oferta-de-173-mil-vagas-na-rede-estadual-de-ensino",
           "data_fonte": "2026-12-15",
           "observacao": ""
         },
@@ -222,7 +222,7 @@
           "rotulo": "Novos alunos (inscrição)",
           "inicio": "2027-01-11",
           "fim": "2027-01-24",
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Portal de Matrículas — Seduc-PA (matriculas.pa.gov.br)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -230,7 +230,7 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "fonte": "Seduc-PA — notícia oficial de 15/12/2026 com o calendário de matrículas 2027 da rede estadual, conferida em 17/12/2026: https://www.seduc.pa.gov.br/noticia/14907-seduc-divulga-calendario-de-matriculas-para-2027-com-oferta-de-173-mil-vagas-na-rede-estadual-de-ensino",
           "data_fonte": "2026-12-15",
           "observacao": ""
         }
@@ -274,7 +274,7 @@
           "rotulo": "Resultado da matrícula",
           "inicio": "2026-12-17",
           "fim": null,
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Matrícula Fácil — Seeduc-RJ (matriculafacil.rj.gov.br)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -282,8 +282,8 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
-          "data_fonte": "2026-12-15",
+          "fonte": "Seeduc-RJ — Resolução Seeduc nº 6.489/2026 (14/09/2026, regras da Matrícula Fácil 2027) e portal oficial Matrícula Fácil (resultado da 1ª fase a partir de 17/12/2026), conferidos em 17/12/2026: https://www.matriculafacil.rj.gov.br/?brid=d_s5i0790L_4oRCwxPVecQ",
+          "data_fonte": "2026-09-14",
           "observacao": "Resultado divulgado a partir de 17/12/2026; data final não confirmada na fonte."
         }
       ]
@@ -317,9 +317,9 @@
         {
           "etapa": "confirmacao",
           "rotulo": "Confirmação da 1ª chamada",
-          "inicio": null,
+          "inicio": "2026-12-09",
           "fim": "2026-12-18",
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Portal de Matrículas — Seduc-RS (escola.rs.gov.br/matriculas)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -327,16 +327,16 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
-          "data_fonte": "2026-12-15",
-          "observacao": "Confirmar até 18/12/2026; início não confirmado na fonte."
+          "fonte": "Seduc-RS — notícia oficial de 09/12/2026 (efetivação da 1ª chamada de 09 a 18/12/2026; 2ª chamada e transferências de 13/12/2026 a 06/01/2027), conferida em 17/12/2026: https://educacao.rs.gov.br/prazo-para-efetivar-as-matriculas-na-rede-estadual-de-ensino-presencialmente-comeca-nesta-quarta-feira-9",
+          "data_fonte": "2026-12-09",
+          "observacao": "Efetivação presencial da 1ª chamada de 09 a 18/12/2026 na escola designada."
         },
         {
           "etapa": "segunda-chamada",
           "rotulo": "2ª chamada e transferências",
           "inicio": "2026-12-13",
           "fim": "2027-01-06",
-          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "sistema_oficial": "Portal de Matrículas — Seduc-RS (escola.rs.gov.br/matriculas)",
           "documentos": [
             "Certidão de nascimento do aluno",
             "Documento de identidade e CPF do responsável",
@@ -344,8 +344,8 @@
             "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
           ],
           "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
-          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
-          "data_fonte": "2026-12-15",
+          "fonte": "Seduc-RS — notícia oficial de 09/12/2026 (efetivação da 1ª chamada de 09 a 18/12/2026; 2ª chamada e transferências de 13/12/2026 a 06/01/2027), conferida em 17/12/2026: https://educacao.rs.gov.br/prazo-para-efetivar-as-matriculas-na-rede-estadual-de-ensino-presencialmente-comeca-nesta-quarta-feira-9",
+          "data_fonte": "2026-12-09",
           "observacao": "Janela única para 2ª chamada e transferências.",
           "etapas_alias": [
             "transferencia"

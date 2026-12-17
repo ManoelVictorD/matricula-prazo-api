@@ -16,15 +16,15 @@ superfície inexistente — nunca por improbabilidade.
 | 9 | Performance | p95 do motor com orçamento de 500 ms em teste; demo sem recurso externo |
 | 10 | Carga | Rate limit por IP testado (429) |
 | 11 | Estresse | Teto de corpo (413), listas fechadas de UF/etapa, referência fora do intervalo |
-| 12 | Soak | Rate limit com teto de baldes e eviction testados |
+| 12 | Soak | Rate limit token bucket O(1), teto de baldes sem despejo e balde de transbordo testados (rotação de IP não zera balde legítimo) |
 | 13 | Spike | 429 com recuperação automática da janela deslizante |
 | 14 | SAST | Semgrep + CodeQL security-extended bloqueantes |
 | 15 | DAST | ZAP baseline contra a demo publicada (gate em HIGH) |
-| 16 | IAST | N/A — sem runtime instrumentável aplicável a API sem estado/dados |
+| 16 | IAST | Aplicável (superfície HTTP existe): suíte adversarial + TestClient executam o app instrumentado com cobertura de branch (fail_under=93) e auditoria JSON conferida em teste; agente IAST dedicado em runtime é item aberto nomeado, nunca N/A |
 | 17 | SCA | pip-audit, Trivy fs+imagem, Socket, Dependabot com cooldown, SBOM CycloneDX |
 | 18 | Secret scan | Gitleaks + TruffleHog verified,unknown + pre-commit + push protection |
 | 19 | Fuzz | Atheris no CI sobre o motor |
-| 20 | Pentest | N/A autenticado — sem login/dados; adversarial cobre a superfície pública |
+| 20 | Pentest | Aplicável (API pública + webhook assinado): pentest caixa-preta scriptado em `tests/test_adversarial.py` + DAST ZAP; pentest autenticado manual (chave de API + assinatura HMAC) é item aberto nomeado com a superfície descrita, nunca N/A |
 | 21 | Mutação | `scripts/mutation_check.py`, 3 mutantes, score_break 100, no CI |
 | 22 | Property-based | Invariantes no fuzz (sem-dado nunca tem janela) |
 | 23 | Snapshot | Resposta MG fixada em `tests/snapshots/prazos.json` |

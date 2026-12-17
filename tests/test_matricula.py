@@ -21,7 +21,7 @@ def test_base_cobre_27_ufs_6_confirmadas():
 def test_toda_janela_tem_fonte_data_e_documentos():
     for uf in ufs():
         for janela in uf["janelas"]:
-            assert janela["fonte"] and janela["data_fonte"] == "2026-12-15"
+            assert "https://" in janela["fonte"] and janela["data_fonte"]
             assert janela["sistema_oficial"] and janela["documentos"]
             assert janela["inicio"] or janela["fim"]
 
@@ -48,12 +48,12 @@ def test_mg_sucem_resultado_e_confirmacao():
 def test_janelas_citadas_na_analise():
     esperado = {
         ("RJ", "resultado"): ("2026-12-17", None),
-        ("RS", "confirmacao"): (None, "2026-12-18"),
+        ("RS", "confirmacao"): ("2026-12-09", "2026-12-18"),
         ("RS", "segunda-chamada"): ("2026-12-13", "2027-01-06"),
         ("PA", "rematricula"): ("2026-12-16", "2026-12-23"),
         ("PA", "inscricao"): ("2027-01-11", "2027-01-24"),
         ("AL", "pre-matricula"): ("2026-12-12", "2026-12-30"),
-        ("MS", "pre-matricula"): (None, "2027-01-06"),
+        ("MS", "pre-matricula"): ("2026-11-09", "2027-01-06"),
     }
     for (uf, etapa), (inicio, fim) in esperado.items():
         resultado = consultar_prazos(uf=uf, etapa=etapa, referencia=REF)

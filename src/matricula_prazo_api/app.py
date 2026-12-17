@@ -16,7 +16,7 @@ import hmac
 import json
 import logging
 import time
-from collections import OrderedDict, deque
+from collections import OrderedDict
 from datetime import date
 from threading import Lock
 from typing import Any
@@ -61,41 +61,62 @@ _SCHEMA_WEBHOOK = {
 
 
 class RateLimit:
-    """Janela deslizante de 60 s por chave, com memória limitada (teto de baldes)."""
+    """Token bucket por chave: O(1) por pedido, memória limitada e sem
+    despejo explorável (auditoria quíntupla 17/12/2026).
+
+    Antes: janela deslizante com ``_podar`` varrendo todos os baldes a
+    cada IP novo com a tabela cheia (amplificação de CPU O(n)) e despejo
+    LRU que zerava o balde de IP legítimo sob rotação de IPs. Agora:
+    cada balde é só (tokens, último instante); balde ativo nunca é
+    despejado — com a tabela cheia, chave nova cai num balde coletivo de
+    transbordo com o mesmo limite, então rotacionar IP não ganha cota
+    nova nem apaga a de quem já estava. Baldes ociosos há mais de 60 s
+    são recolhidos de forma amortizada (no máximo 16 por inserção).
+    Por processo: deploy com vários workers multiplica o limite —
+    rode 1 worker (Dockerfile) ou limite também no proxy reverso.
+    """
+
+    _TRANSBORDO = "\x00transbordo"
 
     def __init__(self, por_minuto: int, max_baldes: int = 10_000) -> None:
-        self.limite = por_minuto
+        self.limite = max(1, por_minuto)
         self.max_baldes = max(1, max_baldes)
-        self._baldes: OrderedDict[str, deque[float]] = OrderedDict()
+        # chave -> [tokens, ultimo_instante]
+        self._baldes: OrderedDict[str, list[float]] = OrderedDict()
         self._lock = Lock()
 
-    def _expirar(self, balde: deque[float], agora: float) -> None:
-        while balde and agora - balde[0] > 60:
-            balde.popleft()
+    def _recolher_ociosos(self, agora: float) -> None:
+        """Remove até 16 baldes mais antigos ociosos há >60 s (amortizado)."""
+        for _ in range(16):
+            if not self._baldes:
+                return
+            chave, (_, ultimo) = next(iter(self._baldes.items()))
+            if agora - ultimo <= 60:
+                return
+            del self._baldes[chave]
 
-    def _podar(self, agora: float) -> None:
-        for chave in list(self._baldes):
-            self._expirar(self._baldes[chave], agora)
-            if not self._baldes[chave]:
-                del self._baldes[chave]
-        while len(self._baldes) >= self.max_baldes:
-            self._baldes.popitem(last=False)
-
-    def permitir(self, chave: str) -> bool:
-        agora = time.monotonic()
+    def permitir(self, chave: str, agora: float | None = None) -> bool:
+        instante = time.monotonic() if agora is None else agora
         with self._lock:
             balde = self._baldes.get(chave)
             if balde is None:
                 if len(self._baldes) >= self.max_baldes:
-                    self._podar(agora)
-                balde = deque()
-                self._baldes[chave] = balde
+                    self._recolher_ociosos(instante)
+                if len(self._baldes) >= self.max_baldes:
+                    chave = self._TRANSBORDO
+                    balde = self._baldes.get(chave)
+                if balde is None:
+                    balde = [float(self.limite), instante]
+                    self._baldes[chave] = balde
             else:
                 self._baldes.move_to_end(chave)
-                self._expirar(balde, agora)
-            if len(balde) >= self.limite:
+            tokens, ultimo = balde
+            tokens = min(float(self.limite), tokens + (instante - ultimo) * self.limite / 60)
+            balde[1] = instante
+            if tokens < 1:
+                balde[0] = tokens
                 return False
-            balde.append(agora)
+            balde[0] = tokens - 1
             return True
 
 
@@ -108,6 +129,33 @@ def _referencia(valor: str | None) -> date | None:
         raise HTTPException(
             status_code=422, detail="referencia inválida (use AAAA-MM-DD)"
         ) from None
+
+
+_ROTAS_CONHECIDAS = frozenset(
+    {
+        "/",
+        "/health",
+        "/docs",
+        "/openapi.json",
+        "/v1/prazos",
+        "/v1/ufs",
+        "/v1/etapas",
+        "/v1/metodologia",
+        "/v1/webhook/janelas",
+        "/v1/webhook/validar",
+    }
+)
+
+
+def _rota_logavel(path: str) -> str:
+    """Rota para a auditoria sem dado pessoal: só rotas conhecidas vão
+    ao log; /v1/ufs/{uf} vira o molde e qualquer outro caminho (que pode
+    carregar texto digitado por terceiro) vira 'outra'."""
+    if path in _ROTAS_CONHECIDAS:
+        return path
+    if path.startswith("/v1/ufs/"):
+        return "/v1/ufs/{uf}"
+    return "outra"
 
 
 def create_app(config: Config | None = None) -> FastAPI:
@@ -136,7 +184,10 @@ def create_app(config: Config | None = None) -> FastAPI:
             resposta: Response = JSONResponse({"detail": "corpo grande demais"}, status_code=413)
         else:
             cliente = request.client.host if request.client else "desconhecido"
-            if request.url.path.startswith("/v1/") and not limite.permitir(cliente):
+            # Rate limit cobre tudo que custa trabalho (/, /docs,
+            # /openapi.json, /v1/*); só /health fica fora, para o
+            # healthcheck do orquestrador não derrubar a instância.
+            if request.url.path != "/health" and not limite.permitir(cliente):
                 resposta = JSONResponse(
                     {"detail": "muitas consultas; aguarde um minuto"}, status_code=429
                 )
@@ -147,12 +198,25 @@ def create_app(config: Config | None = None) -> FastAPI:
         resposta.headers["Referrer-Policy"] = "no-referrer"
         if "cache-control" not in resposta.headers:
             resposta.headers["Cache-Control"] = "no-store"
-        resposta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        if cfg.docs and request.url.path == "/docs":
+            # Swagger UI (só com docs ligados): CSP própria e mínima
+            # para o CDN oficial que o FastAPI referencia — sem ela,
+            # default-src 'none' quebrava o /docs em silêncio.
+            resposta.headers["Content-Security-Policy"] = (
+                "default-src 'none'; script-src https://cdn.jsdelivr.net 'unsafe-inline'; "
+                "style-src https://cdn.jsdelivr.net 'unsafe-inline'; "
+                "img-src https://fastapi.tiangolo.com data:; connect-src 'self'; "
+                "base-uri 'none'; frame-ancestors 'none'"
+            )
+        else:
+            resposta.headers["Content-Security-Policy"] = (
+                "default-src 'none'; frame-ancestors 'none'"
+            )
         AUDITORIA.info(
             json.dumps(
                 {
                     "metodo": request.method,
-                    "rota": request.url.path,
+                    "rota": _rota_logavel(request.url.path),
                     "status": resposta.status_code,
                     "duracao_ms": round((time.monotonic() - inicio) * 1000, 2),
                 },

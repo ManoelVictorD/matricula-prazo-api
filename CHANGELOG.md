@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-17
+
+- Correções da auditoria quíntupla (passadas 3/4): documento/URL oficial por UF nas 9 janelas (AUD-08), fail-closed para todo apelido de produção e ambiente desconhecido, rate limit token bucket O(1) sem despejo cobrindo /, /docs e /openapi.json, matriz sem N/A indevido de IAST/pentest, /docs com CSP própria e log de auditoria sem texto da URL. Regressões em `tests/test_auditoria_quintupla_17_12.py`.
+
 ## 1.0.1 — 2026-12-17
 
 - Canário A49 plantado (README + THREAT-MODEL, URL nunca acessada); axe-core real e regressão visual com baselines no CI; estados carregando/vazio (vazio UF×etapa corrigido); auditoria especializada AUD-01–09 em `docs/AUDITORIA-ESPECIALIZADA.md`.

@@ -24,10 +24,18 @@ def _caminho_dados() -> Path:
     return Path(__file__).resolve().parents[3] / "data" / "prazos-matricula.json"
 
 
-def _validar_janela(uf: str, janela: dict[str, Any]) -> None:
+def _validar_janela(uf: str, janela: Any, etapas_conhecidas: frozenset[str] = frozenset()) -> None:
+    if not isinstance(janela, dict):
+        raise ValueError(f"janela {uf} não é um objeto: {type(janela).__name__}")
     for campo in ("etapa", "rotulo", "sistema_oficial", "fonte", "data_fonte"):
-        if not janela.get(campo):
+        if not isinstance(janela.get(campo), str) or not janela[campo].strip():
             raise ValueError(f"janela {uf}/{janela.get('etapa')} sem {campo}")
+    if etapas_conhecidas and janela["etapa"] not in etapas_conhecidas:
+        raise ValueError(f"janela {uf} com etapa desconhecida: {janela['etapa']!r}")
+    # Proveniência rastreável (AUD-08): fonte sem URL oficial não é
+    # auditável — rótulo genérico não entra na base.
+    if "https://" not in janela["fonte"]:
+        raise ValueError(f"janela {uf}/{janela['etapa']} sem URL https na fonte")
     if not isinstance(janela.get("documentos"), list) or not janela["documentos"]:
         raise ValueError(f"janela {uf}/{janela.get('etapa')} sem documentos")
     inicio, fim = janela.get("inicio"), janela.get("fim")
@@ -51,8 +59,13 @@ def carregar_dados() -> dict[str, Any]:
             raise ValueError("base deve cobrir as 27 UFs (com dado ou sem-dado-confirmado)")
         if not isinstance(bruto.get("etapas"), list) or not bruto["etapas"]:
             raise ValueError("data/prazos-matricula.json inválido: falta a lista 'etapas'")
+        etapas_conhecidas = frozenset(
+            str(e.get("slug", "")) for e in bruto["etapas"] if isinstance(e, dict)
+        )
         vistos: set[str] = set()
         for item in bruto["ufs"]:
+            if not isinstance(item, dict):
+                raise ValueError("item de 'ufs' não é um objeto")
             uf = str(item.get("uf", ""))
             if len(uf) != 2 or uf in vistos or not item.get("nome"):
                 raise ValueError(f"UF inválida ou duplicada: {uf!r}")
@@ -61,8 +74,10 @@ def carregar_dados() -> dict[str, Any]:
                 raise ValueError(f"UF {uf} com status_dado inválido")
             if item["status_dado"] == "sem-dado-confirmado" and item.get("janelas"):
                 raise ValueError(f"UF {uf} sem dado confirmado não pode ter janela")
-            for janela in item.get("janelas", []):
-                _validar_janela(uf, janela)
+            if not isinstance(item.get("janelas"), list):
+                raise ValueError(f"UF {uf} sem lista 'janelas'")
+            for janela in item["janelas"]:
+                _validar_janela(uf, janela, etapas_conhecidas)
         _CACHE = bruto
     return _CACHE
 
