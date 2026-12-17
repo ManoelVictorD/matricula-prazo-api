@@ -15,6 +15,7 @@ revisão visual olhada:
 from __future__ import annotations
 
 import argparse
+import base64
 import functools
 import http.server
 import os
@@ -112,6 +113,24 @@ def main() -> int:
                         + 'html{scrollbar-width:none!important}';
                       document.head.append(s); }"""
                 )
+                # Fonte determinística versionada (mesma do qa-visual.mjs):
+                # Georgia/Verdana não existem no runner e o fallback muda
+                # 11-16% dos pixels; com a fonte embutida o diff cross-env
+                # volta a medir layout, não fonte do sistema.
+                fonte = lambda nome: base64.b64encode(
+                    (baselines / nome).read_bytes()
+                ).decode()
+                pagina.add_style_tag(
+                    content=(
+                        '@font-face { font-family: "FonteQaVisual"; font-weight: 400; '
+                        f'src: url(data:font/woff2;base64,{fonte("fonte-qa-visual.woff2")}) format("woff2"); }}'
+                        '@font-face { font-family: "FonteQaVisual"; font-weight: 700; '
+                        f'src: url(data:font/woff2;base64,{fonte("fonte-qa-visual-Bold.woff2")}) format("woff2"); }}'
+                        '* { font-family: "FonteQaVisual", sans-serif !important; '
+                        "animation: none !important; transition: none !important; }"
+                    )
+                )
+                pagina.evaluate("async () => { await document.fonts.ready; }")
                 pagina.evaluate(
                     "window.scrollTo(0, 0); document.activeElement && document.activeElement.blur()"
                 )
