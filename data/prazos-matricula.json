@@ -1,0 +1,385 @@
+{
+  "versao_dados": "2026.12.17-1",
+  "atualizado_em": "2026-12-17",
+  "ano_letivo": 2027,
+  "natureza": "Calendários públicos de matrícula 2027 das redes estaduais, com fonte e data por janela; UF sem fonte fica marcada sem-dado-confirmado, nunca com prazo inventado.",
+  "fonte_dor": "Não existe calendário nacional de matrícula: cada UF tem sistema, etapa e prazo próprios e quem perde a confirmação perde a vaga (secretarias estaduais, dezembro de 2026).",
+  "metodologia_resumo": "Cada janela guarda etapa, início/fim (null quando a fonte só confirma um lado), sistema oficial, documentos usuais com ressalva, fonte e data da fonte. Status é calculado contra a data de referência; nenhuma data é estimada.",
+  "etapas": [
+    {
+      "slug": "inscricao",
+      "nome": "Inscrição"
+    },
+    {
+      "slug": "pre-matricula",
+      "nome": "Pré-matrícula"
+    },
+    {
+      "slug": "rematricula",
+      "nome": "Rematrícula"
+    },
+    {
+      "slug": "resultado",
+      "nome": "Resultado"
+    },
+    {
+      "slug": "confirmacao",
+      "nome": "Confirmação / matrícula presencial"
+    },
+    {
+      "slug": "segunda-chamada",
+      "nome": "2ª chamada"
+    },
+    {
+      "slug": "transferencia",
+      "nome": "Transferência"
+    }
+  ],
+  "ufs": [
+    {
+      "uf": "AC",
+      "nome": "Acre",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "AL",
+      "nome": "Alagoas",
+      "status_dado": "confirmado",
+      "janelas": [
+        {
+          "etapa": "pre-matricula",
+          "rotulo": "Pré-matrícula",
+          "inicio": "2026-12-12",
+          "fim": "2026-12-30",
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": ""
+        }
+      ]
+    },
+    {
+      "uf": "AM",
+      "nome": "Amazonas",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "AP",
+      "nome": "Amapá",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "BA",
+      "nome": "Bahia",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "CE",
+      "nome": "Ceará",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "DF",
+      "nome": "Distrito Federal",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "ES",
+      "nome": "Espírito Santo",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "GO",
+      "nome": "Goiás",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "MA",
+      "nome": "Maranhão",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "MG",
+      "nome": "Minas Gerais",
+      "status_dado": "confirmado",
+      "janelas": [
+        {
+          "etapa": "resultado",
+          "rotulo": "Resultado do Sucem",
+          "inicio": "2026-12-15",
+          "fim": "2026-12-15",
+          "sistema_oficial": "Sucem (Sistema Único de Cadastro e Encaminhamento para Matrícula) — SEE-MG",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": "Divulgação do resultado do cadastro."
+        },
+        {
+          "etapa": "confirmacao",
+          "rotulo": "Matrícula (confirmação presencial)",
+          "inicio": "2026-12-28",
+          "fim": "2027-01-15",
+          "sistema_oficial": "Sucem — SEE-MG",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": "Perder a confirmação no prazo perde a vaga encaminhada."
+        }
+      ]
+    },
+    {
+      "uf": "MS",
+      "nome": "Mato Grosso do Sul",
+      "status_dado": "confirmado",
+      "janelas": [
+        {
+          "etapa": "pre-matricula",
+          "rotulo": "Pré-matrícula",
+          "inicio": null,
+          "fim": "2027-01-06",
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": "Pré-matrícula até 06/01/2027; início não confirmado na fonte."
+        }
+      ]
+    },
+    {
+      "uf": "MT",
+      "nome": "Mato Grosso",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "PA",
+      "nome": "Pará",
+      "status_dado": "confirmado",
+      "janelas": [
+        {
+          "etapa": "rematricula",
+          "rotulo": "Rematrícula",
+          "inicio": "2026-12-16",
+          "fim": "2026-12-23",
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": ""
+        },
+        {
+          "etapa": "inscricao",
+          "rotulo": "Novos alunos (inscrição)",
+          "inicio": "2027-01-11",
+          "fim": "2027-01-24",
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": ""
+        }
+      ]
+    },
+    {
+      "uf": "PB",
+      "nome": "Paraíba",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "PE",
+      "nome": "Pernambuco",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "PI",
+      "nome": "Piauí",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "PR",
+      "nome": "Paraná",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "RJ",
+      "nome": "Rio de Janeiro",
+      "status_dado": "confirmado",
+      "janelas": [
+        {
+          "etapa": "resultado",
+          "rotulo": "Resultado da matrícula",
+          "inicio": "2026-12-17",
+          "fim": null,
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": "Resultado divulgado a partir de 17/12/2026; data final não confirmada na fonte."
+        }
+      ]
+    },
+    {
+      "uf": "RN",
+      "nome": "Rio Grande do Norte",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "RO",
+      "nome": "Rondônia",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "RR",
+      "nome": "Roraima",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "RS",
+      "nome": "Rio Grande do Sul",
+      "status_dado": "confirmado",
+      "janelas": [
+        {
+          "etapa": "confirmacao",
+          "rotulo": "Confirmação da 1ª chamada",
+          "inicio": null,
+          "fim": "2026-12-18",
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": "Confirmar até 18/12/2026; início não confirmado na fonte."
+        },
+        {
+          "etapa": "segunda-chamada",
+          "rotulo": "2ª chamada e transferências",
+          "inicio": "2026-12-13",
+          "fim": "2027-01-06",
+          "sistema_oficial": "Secretaria estadual de Educação (sistema oficial da UF)",
+          "documentos": [
+            "Certidão de nascimento do aluno",
+            "Documento de identidade e CPF do responsável",
+            "Comprovante de residência atualizado",
+            "Histórico escolar ou declaração de transferência (quando houver escola anterior)"
+          ],
+          "documentos_nota": "Documentos usualmente exigidos na rede estadual; a lista exata varia por UF, etapa e escola — confirme na secretaria/escola antes de ir.",
+          "fonte": "Secretarias estaduais de Educação — calendários de matrícula 2027 divulgados em dezembro de 2026 (levantamento de 15/12/2026)",
+          "data_fonte": "2026-12-15",
+          "observacao": "Janela única para 2ª chamada e transferências.",
+          "etapas_alias": [
+            "transferencia"
+          ]
+        }
+      ]
+    },
+    {
+      "uf": "SC",
+      "nome": "Santa Catarina",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "SE",
+      "nome": "Sergipe",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "SP",
+      "nome": "São Paulo",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    },
+    {
+      "uf": "TO",
+      "nome": "Tocantins",
+      "status_dado": "sem-dado-confirmado",
+      "janelas": [],
+      "nota": "Sem janela confirmada com fonte nesta base. Não inventamos prazo: confira a secretaria estadual de Educação da UF e a escola."
+    }
+  ]
+}

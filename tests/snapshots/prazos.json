@@ -1,0 +1,17 @@
+{
+  "total_janelas": 2,
+  "status": [
+    "encerrada",
+    "aguardando-abertura"
+  ],
+  "chaves": [
+    "ano_letivo",
+    "atualizado_em",
+    "aviso",
+    "filtros",
+    "resultados",
+    "total_janelas",
+    "total_ufs",
+    "versao_dados"
+  ]
+}

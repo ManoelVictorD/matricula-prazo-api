@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="matricula-prazo-api: quadro de avisos da secretaria com os prazos de matrícula 2027 por UF e etapa — inscrição, resultado, confirmação e 2ª chamada, com sistema oficial, documentos, fonte e data.">
+<title>matricula-prazo-api — quadro de avisos da matrícula 2027</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="etiqueta" aria-hidden="true">MOCHILA · 2027</div>
+  <h1>Quadro de avisos da secretaria</h1>
+  <p class="subtitulo">Matrícula 2027 não tem calendário nacional: cada estado tem sistema, etapa e prazo
+  próprios — e quem perde a confirmação presencial perde a vaga. Aqui está o prazo do seu estado,
+  com fonte e data. Estado sem fonte confirmada aparece como <strong>sem dado confirmado</strong>:
+  prazo inventado não entra neste quadro.</p>
+  <div class="contadores" aria-label="Resumo da base">
+    <div><strong id="contador-ufs">–</strong><span>UFs no quadro</span></div>
+    <div><strong id="contador-confirmadas">–</strong><span>com dado confirmado</span></div>
+    <div><strong id="contador-janelas">–</strong><span>janelas com fonte</span></div>
+  </div>
+</header>
+
+
+<main>
+<div class="faixa" role="note">
+  <strong>Aviso da secretaria:</strong> confira sempre na secretaria estadual de Educação da sua UF e
+  na escola — o calendário pode mudar por portaria. Esta página roda <strong>só no seu
+  navegador</strong>, nada é enviado nem gravado.
+</div>
+  <section class="filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Procurar no quadro</h2>
+    <div class="atalhos" aria-label="Exemplos rápidos">
+      <button type="button" data-exemplo="mg">MG · confirmação Sucem</button>
+      <button type="button" data-exemplo="rs">RS · 2ª chamada</button>
+      <button type="button" data-exemplo="sem-dado">SP · sem dado confirmado</button>
+      <button type="button" data-exemplo="todas">Todas as UFs</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label>UF <select id="uf"></select></label>
+      <label>Etapa <select id="etapa"></select></label>
+      <label>Data de hoje (referência) <input id="referencia" type="date" required></label>
+      <button id="botao-buscar" type="submit">Ver prazos</button>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+    <p id="resumo" class="resumo" role="status"></p>
+  </section>
+
+  <section aria-labelledby="titulo-quadro">
+    <h2 id="titulo-quadro" class="titulo-quadro">Avisos por estado</h2>
+    <div id="quadro" class="quadro"></div>
+    <p id="vazio" class="vazio" hidden>Nenhum aviso para esse filtro. Troque a UF ou a etapa — ou
+    confira direto na secretaria estadual de Educação.</p>
+  </section>
+
+  <section class="api" aria-labelledby="titulo-api">
+    <h2 id="titulo-api">Para quem desenvolve</h2>
+    <p>API livre local: <code>GET /v1/prazos?uf=MG&amp;etapa=confirmacao</code> devolve as janelas
+    com sistema oficial, documentos, fonte e data; <code>POST /v1/webhook/janelas</code> monta os
+    eventos assinados de abertura e fechamento (7, 1 e 0 dias antes); OpenAPI em
+    <code>/openapi.json</code>, cache com ETag e auditoria sem dado pessoal. Detalhes no README do
+    repositório.</p>
+  </section>
+</main>
+<footer>matricula-prazo-api · dados <span id="versao-dados">–</span> · nenhum dado sai desta página</footer>
+<script src="app.js"></script>
+</body>
+</html>

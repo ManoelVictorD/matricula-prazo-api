@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matricula-prazo-api"
+version = "1.0.0"
+description = "API livre de prazos de matrícula 2027 por UF e etapa: inscrição, resultado, confirmação e 2ª chamada com sistema oficial, documentos, fonte e data, webhook de janela assinado, cache e auditoria."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["matricula", "educacao", "escola", "prazo", "uf", "api", "fastapi", "webhook"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = [
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
+    "pydantic==2.14.4",
+]
+
+[project.scripts]
+matricula-prazo-api = "matricula_prazo_api.cli:main"
+
+[project.urls]
+Homepage = "https://manoelvictord.github.io/matricula-prazo-api/"
+Repository = "https://github.com/ManoelVictorD/matricula-prazo-api"
+Issues = "https://github.com/ManoelVictorD/matricula-prazo-api/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S"]
+ignore = ["S110", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101"]
+"fuzz/*.py" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Nascimento (17/12/2026): cobertura medida 94,0% com branch e travada
+# em ratchet (fail_under); mutação dirigida em scripts/mutation_check.py no CI.
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 93
+show_missing = true
+

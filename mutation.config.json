@@ -1,0 +1,50 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "urgencia-critica-2-dias",
+      "arquivo": "src/matricula_prazo_api/core/matricula.py",
+      "de": "urgencia = \"critica\" if dias_para_fechar is not None and dias_para_fechar <= 2 else (\n            \"alta\" if dias_para_fechar is not None and dias_para_fechar <= 7 else \"normal\"\n        )\n    elif fim:",
+      "para": "urgencia = \"critica\" if dias_para_fechar is not None and dias_para_fechar < 2 else (\n            \"alta\" if dias_para_fechar is not None and dias_para_fechar <= 7 else \"normal\"\n        )\n    elif fim:",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_matricula.py::test_urgencia_por_dias_para_fechar"
+      ]
+    },
+    {
+      "nome": "limite-referencia",
+      "arquivo": "src/matricula_prazo_api/core/matricula.py",
+      "de": "if not (date(2026, 1, 1) <= ref <= date(2028, 12, 31)):",
+      "para": "if not (date(2026, 1, 1) <= ref <= date(2038, 12, 31)):",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_matricula.py::test_referencia_fora_do_intervalo"
+      ]
+    },
+    {
+      "nome": "marco-webhook-7",
+      "arquivo": "src/matricula_prazo_api/core/webhook.py",
+      "de": "MARCOS_DIAS = (7, 1, 0)",
+      "para": "MARCOS_DIAS = (8, 1, 0)",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_matricula.py::test_webhook_eventos_abre_e_fecha"
+      ]
+    }
+  ]
+}

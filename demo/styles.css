@@ -1,0 +1,74 @@
+/* matricula-prazo-api — caderno escolar pautado azul-tinta, carimbo
+   vermelho de prazo e etiqueta de mochila. Tokens em docs/DESIGN.md. */
+:root{
+  --papel:#F7F3E8; --pauta:#B9CBE8; --margem:#E58A8A;
+  --tinta:#1E3A6E; --tinta-fraca:#47608F; --carimbo:#B3271E;
+  --etiqueta:#F2B705; --cartao:#FFFDF4; --borda:#D8CFB4;
+  --ok:#1F6B3A; --foco:#B3271E;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--tinta);
+  background:repeating-linear-gradient(var(--papel) 0 31px,var(--pauta) 31px 32px);}
+body::before{content:"";position:fixed;top:0;bottom:0;left:52px;width:2px;background:var(--margem);opacity:.7}
+.topo,.faixa,main,footer{max-width:1080px;margin:0 auto;padding:0 20px 0 76px}
+.topo{padding-top:36px;position:relative}
+.etiqueta{display:inline-block;background:var(--etiqueta);color:#3A2B00;font-family:Verdana,sans-serif;
+  font-size:.72rem;font-weight:700;letter-spacing:.18em;padding:6px 14px;border:2px dashed #3A2B00;
+  border-radius:6px;transform:rotate(-2deg)}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:14px 0 8px;line-height:1.08}
+.subtitulo{font-size:1.05rem;line-height:1.55;max-width:46rem}
+.contadores{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 8px}
+.contadores div{background:var(--cartao);border:1px solid var(--borda);border-radius:4px;
+  padding:10px 18px;box-shadow:2px 3px 0 rgba(30,58,110,.15);transform:rotate(-.6deg)}
+.contadores strong{display:block;font-size:1.6rem;color:var(--carimbo)}
+.contadores span{font-family:Verdana,sans-serif;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-fraca)}
+.faixa{margin-top:18px;background:#FFF3D6;border-left:6px solid var(--etiqueta);padding-top:12px;padding-bottom:12px;line-height:1.5}
+main{padding-bottom:10px}
+.filtros,.api{background:var(--cartao);border:1px solid var(--borda);border-radius:4px;
+  padding:18px 22px;margin:24px 0;box-shadow:3px 4px 0 rgba(30,58,110,.12)}
+h2{margin:0 0 12px;font-size:1.35rem}
+.titulo-quadro{margin-top:28px}
+.atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font-family:Verdana,sans-serif;font-size:.82rem;cursor:pointer;border-radius:999px;
+  border:2px solid var(--tinta);background:transparent;color:var(--tinta);padding:7px 14px}
+button:hover{background:var(--tinta);color:var(--papel)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+form{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;gap:5px;font-family:Verdana,sans-serif;font-size:.78rem;font-weight:700}
+input,select{font:inherit;font-family:Verdana,sans-serif;padding:9px 10px;border:1.5px solid var(--tinta-fraca);
+  border-radius:4px;background:#fff;color:var(--tinta);min-height:42px}
+#botao-buscar{background:var(--carimbo);border-color:var(--carimbo);color:#fff;font-weight:700;padding:11px 22px}
+#botao-buscar:hover{background:#8F1D16}
+.erro{color:var(--carimbo);font-weight:700;margin:0;width:100%}
+.resumo{font-style:italic;color:var(--tinta-fraca)}
+.quadro{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-top:10px solid var(--tinta);
+  border-radius:4px;padding:16px 18px;position:relative;box-shadow:3px 4px 0 rgba(30,58,110,.12)}
+.cartao:nth-child(odd){transform:rotate(-.4deg)}
+.cartao:nth-child(even){transform:rotate(.4deg)}
+.cartao.sem-dado{border-top-color:var(--borda);opacity:.92}
+.cartao h3{margin:0 90px 4px 0;font-size:1.2rem}
+.sigla{max-width:calc(100% - 132px);font-family:Verdana,sans-serif;font-size:.72rem;letter-spacing:.14em;color:var(--tinta-fraca);text-transform:uppercase}
+.carimbo{position:absolute;top:14px;right:12px;border:3px solid var(--carimbo);color:var(--carimbo);
+  font-family:Verdana,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.08em;
+  padding:4px 8px;border-radius:4px;transform:rotate(6deg);text-transform:uppercase;text-align:center;max-width:118px}
+.carimbo.aberta{border-color:var(--ok);color:var(--ok)}
+.carimbo.aguardando{border-color:var(--tinta);color:var(--tinta)}
+.janela{border-top:1px dashed var(--pauta);padding:10px 0 4px;margin-top:10px}
+.janela h4{margin:0 0 4px;font-size:1rem}
+.janela p{margin:3px 0;line-height:1.45;font-size:.95rem}
+.prazo{font-weight:700}
+.fonte{font-size:.82rem;color:var(--tinta-fraca);font-style:italic}
+.janela ul{margin:6px 0;padding-left:20px;line-height:1.45;font-size:.92rem}
+.nota{font-style:italic;line-height:1.5}
+.vazio{background:#FFF3D6;border:1px dashed var(--etiqueta);padding:16px 20px;border-radius:4px}
+code{background:#EAF0FA;padding:1px 6px;border-radius:3px;font-size:.92em}
+.api p{line-height:1.6}
+footer{padding-top:14px;padding-bottom:34px;color:var(--tinta-fraca);font-style:italic}
+@media (max-width:640px){
+  body::before{left:22px}
+  .topo,.faixa,main,footer{padding-left:36px;padding-right:14px}
+  .quadro{grid-template-columns:1fr}
+  form{flex-direction:column;align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){*{transform:none!important}}
