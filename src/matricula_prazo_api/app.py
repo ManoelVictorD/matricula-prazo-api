@@ -16,6 +16,7 @@ import hmac
 import json
 import logging
 import time
+import uuid
 from collections import OrderedDict
 from datetime import date
 from threading import Lock
@@ -24,6 +25,7 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
+from fastapi.middleware.gzip import GZipMiddleware
 
 from . import __version__
 from .config import Config
@@ -175,6 +177,8 @@ def create_app(config: Config | None = None) -> FastAPI:
         openapi_url="/openapi.json" if cfg.docs else None,
     )
     limite = RateLimit(cfg.rate_limit_por_minuto)
+    app.add_middleware(GZipMiddleware, minimum_size=512)
+    metricas = {"requisicoes": 0, "erros": 0, "duracao_ms_total": 0.0}
 
     @app.middleware("http")
     async def protecoes(request: Request, call_next):  # noqa: ANN001 - assinatura do middleware Starlette
@@ -223,6 +227,26 @@ def create_app(config: Config | None = None) -> FastAPI:
                 ensure_ascii=False,
             )
         )
+        return resposta
+
+
+    @app.middleware("http")
+    async def observabilidade(request: Request, call_next):  # noqa: ANN001
+        """Request-id + log JSON sem PII + métricas RED (ESP-05/20)."""
+        inicio = time.monotonic()
+        recebido = request.headers.get("x-request-id", "")
+        request_id = recebido if recebido.isalnum() and len(recebido) <= 64 else uuid.uuid4().hex
+        resposta = await call_next(request)
+        duracao = (time.monotonic() - inicio) * 1000
+        metricas["requisicoes"] += 1
+        metricas["duracao_ms_total"] += duracao
+        if resposta.status_code >= 400:
+            metricas["erros"] += 1
+        resposta.headers["X-Request-ID"] = request_id
+        logging.getLogger(__name__ + ".observabilidade").info(json.dumps({
+            "request_id": request_id, "metodo": request.method,
+            "rota": request.url.path, "status": resposta.status_code,
+            "duracao_ms": round(duracao, 2)}, ensure_ascii=False))
         return resposta
 
     def exigir_chave(x_api_key: str | None) -> None:
@@ -278,6 +302,17 @@ def create_app(config: Config | None = None) -> FastAPI:
             return consultar_prazos(uf=uf, etapa=etapa, referencia=_referencia(referencia))
         except EntradaInvalida as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from None
+
+
+    @app.get("/metrics", include_in_schema=False)
+    def metrics() -> dict[str, float]:
+        """Métricas RED agregadas, sem dado pessoal (ESP-20)."""
+        total = metricas["requisicoes"]
+        return {
+            "requisicoes": total,
+            "erros": metricas["erros"],
+            "duracao_ms_media": round(metricas["duracao_ms_total"] / total, 2) if total else 0.0,
+        }
 
     @app.get("/health")
     def health() -> dict[str, str]:

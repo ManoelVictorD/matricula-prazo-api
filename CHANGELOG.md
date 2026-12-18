@@ -1,5 +1,10 @@
 # Changelog
 
+## [Não lançado]
+
+### Adicionado
+- Elevações ESP-01–21 aplicadas (2026-12-18): molde universal de especialistas, catálogo de boas práticas por disciplina, release fechada com SBOM/atestação, acessibilidade de teclado e transversal de repositório.
+
 ## Fechamento da quíntupla — 2026-12-17 (complemento)
 
 - Fonte validada por URL parseada (scheme https + hostname) e `docs/ARSENAL-2026-12-17.md` (referência→decisão→evidência, A105/A108).

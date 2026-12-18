@@ -220,7 +220,7 @@ jobs:
         env:
           CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
         run: |
-          npm ci --prefix tools-axe
+          npm ci --ignore-scripts --prefix tools-axe
           python scripts/visual_regression.py
       - name: Capturas que reprovaram na regressão visual (revisão da baseline)
         if: failure()
@@ -314,7 +314,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --version && npm --version
-      - run: npm ci --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: tools-axe
       - name: Confirmar Chrome pré-instalado no runner
         run: |
