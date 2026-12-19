@@ -13,6 +13,10 @@ pessoal.
 
 **Demo (quadro de avisos da secretaria):** https://manoelvictord.github.io/matricula-prazo-api/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## O que a base traz hoje (dados 2026.12.17-1)
 
 6 UFs com janela confirmada por fonte de 15/12/2026 (secretarias estaduais de Educação,
