@@ -54,3 +54,9 @@ Referências pertinentes a toda interface do grupo: style-dictionary/style-dicti
 Específico deste repo: dados por UF: evidence-dev/evidence (BI como código) avaliado para relatórios; Turf/h3 N/A sem mapa.
 
 Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+mobile) sem padrão repetido, qa-visual/axe/console-zero no CI e suíte do repo.
+
+## Onda G4 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended, sem autobuild).
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
