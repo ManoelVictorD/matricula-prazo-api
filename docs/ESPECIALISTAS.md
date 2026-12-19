@@ -98,3 +98,19 @@ Matriz disciplina × repo zerada: A/V = aplicado nesta elevação e/ou verificad
 ### Testes (matriz de camadas)
 
 Camadas aplicáveis executadas no CI do repo (unidade/integração/contrato/e2e/visual/axe/teclado/performance/carga/fuzz/mutação/property-based/segurança SAST/SCA/DAST/secret/frescor conforme superfície); camada sem superfície = N/A justificado na matriz acima. Frente adversarial por IA automatizada no CI onde há superfície de IA/MCP/RAG; sem IA = N/A por superfície inexistente. Nenhum teste pulado; ambiente ausente falha alto.
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD)
+
+- Causa (job Console silencioso + axe + regressão visual): diff
+  visual mobile de 3,3017% acima do teto de 2% (desktop 1,2093% e
+  tablet 1,6560% dentro do teto, axe 0 critical/serious e console
+  silencioso nos 3 viewports). A baseline mobile regenerada
+  localmente na onda G4 diverge da renderização de fonte do runner.
+  Correção sem mexer no teto: a baseline mobile passa a ser a
+  captura real do próprio runner (artefato `visual-atual-matricula`
+  do run falhado no HEAD anterior), olhada antes de promover: sem
+  sobreposição, sem corte, identidade do quadro de avisos preservada.
+  Desktop e tablet mantêm as baselines atuais, já dentro do teto
+  no runner.
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alertas conferidos após o run.

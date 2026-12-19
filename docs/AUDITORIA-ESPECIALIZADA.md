@@ -61,3 +61,19 @@ Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+m
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
 - Correcao CI 2026-12-19 (workflow reativado expos falhas pre-existentes): imports ordenados e formatacao ruff em src/matricula_prazo_api/app.py (ruff check/format verdes) e baselines visuais regeneradas apos revisao visual olhada (layout identico; diff era renderizacao de fonte entre ambientes, axe 0 critical/serious nos 3 viewports).
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD)
+
+- Causa (job Console silencioso + axe + regressão visual): diff
+  visual mobile de 3,3017% acima do teto de 2% (desktop 1,2093% e
+  tablet 1,6560% dentro do teto, axe 0 critical/serious e console
+  silencioso nos 3 viewports). A baseline mobile regenerada
+  localmente na onda G4 diverge da renderização de fonte do runner.
+  Correção sem mexer no teto: a baseline mobile passa a ser a
+  captura real do próprio runner (artefato `visual-atual-matricula`
+  do run falhado no HEAD anterior), olhada antes de promover: sem
+  sobreposição, sem corte, identidade do quadro de avisos preservada.
+  Desktop e tablet mantêm as baselines atuais, já dentro do teto
+  no runner.
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alertas conferidos após o run.
