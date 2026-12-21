@@ -48,3 +48,24 @@ def test_demo_estados_carregando_vazio_erro():
     assert 'data-estado="vazio"' in html and "Troque a UF ou a etapa" in html
     assert 'setAttribute("aria-busy", "false")' in js
     assert 'role="alert"' in html  # erro com recuperação (recarregar/trocar filtro)
+
+
+
+def test_demo_cls_selects_pre_renderizados_e_resumo_reservado():
+    # Regressão AUD-04 (21/12/2026): selects vazios alargavam ao receber
+    # as opções de demo-data.json e empurravam vizinhos e a seção do
+    # quadro (CLS 0,101 no tablet, 0,213 em 1920px). As opções nascem
+    # pré-renderizadas no HTML, espelhando demo-data.json, o script
+    # repopula preservando a escolha, a linha do resumo tem altura
+    # reservada e o skeleton faz a seção da API nascer abaixo da dobra.
+    html = (DEMO / "index.html").read_text(encoding="utf-8")
+    js = (DEMO / "app.js").read_text(encoding="utf-8")
+    css = (DEMO / "styles.css").read_text(encoding="utf-8")
+    demo = json.loads((DEMO / "demo-data.json").read_text(encoding="utf-8"))
+    for item in demo["ufs"]:
+        assert f'<option value="{item["uf"]}">{item["uf"]} — {item["nome"]}</option>' in html
+    for etapa in demo["etapas"]:
+        assert f'<option value="{etapa["slug"]}">{etapa["nome"]}</option>' in html
+    assert "replaceChildren" in js and "ufEscolhida" in js and "etapaEscolhida" in js
+    assert ".resumo{font-style:italic;color:var(--tinta-fraca);min-height:1.5em" in css
+    assert ".estado-carregando{color:var(--tinta-fraca);min-height:26rem}" in css

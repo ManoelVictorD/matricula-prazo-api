@@ -47,8 +47,51 @@
       <button type="button" data-exemplo="todas">Todas as UFs</button>
     </div>
     <form id="formulario" novalidate>
-      <label>UF <select id="uf"></select></label>
-      <label>Etapa <select id="etapa"></select></label>
+      <!-- Opções pré-renderizadas (CLS, AUD-04 21/12/2026): os selects já
+           nascem com a largura final; sem isso eles alargavam quando
+           demo-data.json chegava e empurravam os campos vizinhos e a
+           seção do quadro (CLS 0,101 no tablet, 0,213 em 1920px). O
+           script repopula a partir dos dados, preservando a escolha. -->
+      <label>UF <select id="uf">
+          <option value="">Todas as UFs</option>
+          <option value="AC">AC — Acre</option>
+          <option value="AL">AL — Alagoas</option>
+          <option value="AM">AM — Amazonas</option>
+          <option value="AP">AP — Amapá</option>
+          <option value="BA">BA — Bahia</option>
+          <option value="CE">CE — Ceará</option>
+          <option value="DF">DF — Distrito Federal</option>
+          <option value="ES">ES — Espírito Santo</option>
+          <option value="GO">GO — Goiás</option>
+          <option value="MA">MA — Maranhão</option>
+          <option value="MG">MG — Minas Gerais</option>
+          <option value="MS">MS — Mato Grosso do Sul</option>
+          <option value="MT">MT — Mato Grosso</option>
+          <option value="PA">PA — Pará</option>
+          <option value="PB">PB — Paraíba</option>
+          <option value="PE">PE — Pernambuco</option>
+          <option value="PI">PI — Piauí</option>
+          <option value="PR">PR — Paraná</option>
+          <option value="RJ">RJ — Rio de Janeiro</option>
+          <option value="RN">RN — Rio Grande do Norte</option>
+          <option value="RO">RO — Rondônia</option>
+          <option value="RR">RR — Roraima</option>
+          <option value="RS">RS — Rio Grande do Sul</option>
+          <option value="SC">SC — Santa Catarina</option>
+          <option value="SE">SE — Sergipe</option>
+          <option value="SP">SP — São Paulo</option>
+          <option value="TO">TO — Tocantins</option>
+        </select></label>
+            <label>Etapa <select id="etapa">
+          <option value="">Todas as etapas</option>
+          <option value="inscricao">Inscrição</option>
+          <option value="pre-matricula">Pré-matrícula</option>
+          <option value="rematricula">Rematrícula</option>
+          <option value="resultado">Resultado</option>
+          <option value="confirmacao">Confirmação / matrícula presencial</option>
+          <option value="segunda-chamada">2ª chamada</option>
+          <option value="transferencia">Transferência</option>
+        </select></label>
       <label>Data de hoje (referência) <input id="referencia" type="date" required></label>
       <button id="botao-buscar" type="submit">Ver prazos</button>
       <p id="erro" class="erro" role="alert"></p>

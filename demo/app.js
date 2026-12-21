@@ -89,11 +89,15 @@ function renderizar() {
 
 function preencherFiltros() {
   const selUf = $("uf");
-  selUf.appendChild(new Option("Todas as UFs", ""));
+  const ufEscolhida = selUf.value;
+  selUf.replaceChildren(new Option("Todas as UFs", ""));
   for (const item of DADOS.ufs) selUf.appendChild(new Option(item.uf + " — " + item.nome, item.uf));
+  selUf.value = ufEscolhida;
   const selEtapa = $("etapa");
-  selEtapa.appendChild(new Option("Todas as etapas", ""));
+  const etapaEscolhida = selEtapa.value;
+  selEtapa.replaceChildren(new Option("Todas as etapas", ""));
   for (const etapa of DADOS.etapas) selEtapa.appendChild(new Option(etapa.nome, etapa.slug));
+  selEtapa.value = etapaEscolhida;
   $("referencia").value = new Date().toISOString().slice(0, 10);
   const confirmadas = DADOS.ufs.filter((u) => u.status_dado === "confirmado");
   $("contador-ufs").textContent = String(DADOS.ufs.length);

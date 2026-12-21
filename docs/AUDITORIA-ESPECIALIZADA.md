@@ -77,3 +77,38 @@ Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+m
   no runner.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alertas conferidos após o run.
+
+## Auditoria especializada 2026-12-21 — Frente H (AUD-04, CLS)
+
+Base auditada: HEAD `bf4f825` (relido ao vivo antes do push). Interface
+real servida nas Pages: `demo/` (workflow `pages.yml`, path `demo`).
+CLS confirmado localmente (Chromium headless, 3 repetições por largura,
+valores idênticos aos das Pages): desktop 1440 = 0,052, tablet 768 =
+0,101, mobile 390 = 0, 1920 = 0,213. Causa: os selects de UF e etapa
+nascem vazios e alargavam quando `demo-data.json` chegava, empurrando
+os campos vizinhos e a seção do quadro; o resumo vazio ganhava uma
+linha e o skeleton curto deixava a seção da API visível para saltar.
+Correção na fonte: opções dos selects pré-renderizadas no HTML
+(`demo/index.html`, espelhando `demo-data.json`; o script repopula
+preservando a escolha), linha do resumo reservada e skeleton com
+altura que faz a seção da API nascer abaixo da dobra (`demo/styles.css`).
+A geometria final do formulário não muda.
+Identidade do quadro de avisos preservada.
+
+Re-medição local depois da correção (3 repetições): CLS 0,000 em
+1440/768/390 e também em 1920, overflow horizontal 0, console limpo,
+screenshots 1440/768/390 olhados sem sobreposição nem corte.
+Regressão nomeada: `test_demo_cls_selects_pre_renderizados_e_resumo_reservado`
+em `tests/test_demo.py`.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade do quadro de avisos preservada; só geometria dos campos mudou, screenshot conferido. |
+| AUD-02 Layout visual | PASSA | Screenshots 1440/768/390 olhados, overflow 0, sem sobreposição/corte. |
+| AUD-03 UX/responsivo | PASSA | Formulário utilizável nos 3 tamanhos, geometria final inalterada. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,101 (tablet) e 0,213 (1920) antes; 0,000 depois em 1440/768/390/1920. |
+| AUD-05 Front-end/console | PASSA | Console limpo na re-medição; nenhuma mudança de script. |
+| AUD-06 Back-end/segurança | PASSA | Sem mudança de API, dado ou contrato; só CSS da demo. |
+| AUD-07 Full-stack/contratos | PASSA | Fluxo de consulta inalterado; suíte da demo verde. |
+| AUD-08 Arsenal aplicado | PASSA | Reserva de altura/estado inicial estável aplicada na fonte, com regressão nomeada. |
+| AUD-09 Cético independente | PASSA | Re-medição do zero, 3 repetições por largura, fontes de shift conferidas antes e depois. |
