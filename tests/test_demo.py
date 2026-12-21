@@ -50,7 +50,6 @@ def test_demo_estados_carregando_vazio_erro():
     assert 'role="alert"' in html  # erro com recuperação (recarregar/trocar filtro)
 
 
-
 def test_demo_cls_selects_pre_renderizados_e_resumo_reservado():
     # Regressão AUD-04 (21/12/2026): selects vazios alargavam ao receber
     # as opções de demo-data.json e empurravam vizinhos e a seção do
@@ -67,5 +66,5 @@ def test_demo_cls_selects_pre_renderizados_e_resumo_reservado():
     for etapa in demo["etapas"]:
         assert f'<option value="{etapa["slug"]}">{etapa["nome"]}</option>' in html
     assert "replaceChildren" in js and "ufEscolhida" in js and "etapaEscolhida" in js
-    assert ".resumo{font-style:italic;color:var(--tinta-fraca);min-height:1.5em" in css
+    assert ".resumo{font-style:italic;color:var(--tinta-fraca);min-height:1.15em" in css
     assert ".estado-carregando{color:var(--tinta-fraca);min-height:26rem}" in css
