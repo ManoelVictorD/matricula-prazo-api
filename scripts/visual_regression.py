@@ -4,24 +4,32 @@
 Captura desktop 1440×900, tablet 768×1024 e mobile 390×844 com
 Playwright (referência fixada em 2026-12-17, fuso America/Sao_Paulo),
 compara com as baselines versionadas em tests/visual-baselines/
-(diff de pixels com Pillow, teto 2%) e roda axe-core real
+(diff de pixels, teto 2%) e roda axe-core real
 (tools-axe/, npm ci) reprovando critical/serious. Também exercita
 os estados carregando (skeleton + aria-busy), vazio (UF×etapa sem
 janela, com próxima ação) e erro (role=alert). Baseline só muda com
 revisão visual olhada:
   python scripts/visual_regression.py --atualizar-baselines
+
+A decodificação PNG usa só a biblioteca padrão (zlib/struct): o
+Pillow saiu das dependências de dev em 2026-12-21 porque a versão
+13.0.0 tem a CVE-2026-137940 sem versão corrigida, e o pip-audit
+reprova o CI. Sem ignore-vuln e sem enfraquecer o gate: a
+semântica da comparação é exatamente a de antes.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import binascii
 import functools
 import http.server
 import os
+import struct
 import sys
 import threading
-from io import BytesIO
+import zlib
 from pathlib import Path
 
 VIEWPORTS = {"desktop": (1440, 900), "tablet": (768, 1024), "mobile": (390, 844)}
@@ -29,17 +37,130 @@ MAX_DIFF_RATIO = 0.02  # 2% dos pixels; fonte/render entre ambientes varia pouco
 REFERENCIA = "2026-12-17"
 
 
-def _diff_ratio(atual: bytes, baseline: bytes) -> float:
-    from PIL import Image, ImageChops
+_ASSINATURA_PNG = b"\x89PNG\r\n\x1a\n"
+_CANAIS_POR_TIPO = {2: 3, 6: 4}  # RGB e RGBA, os tipos que o Playwright emite
 
-    img_atual = Image.open(BytesIO(atual)).convert("RGB")
-    img_base = Image.open(BytesIO(baseline)).convert("RGB")
-    if img_atual.size != img_base.size:
+
+def _decodificar_png(dados: bytes) -> tuple[int, int, int, bytes]:
+    """Decodifica PNG RGB/RGBA de 8 bits sem entrelaçamento.
+
+    Retorna (largura, altura, canais, pixels) com os pixels crus
+    linha a linha, já sem os filtros PNG 0-4. Qualquer outro formato
+    (paleta, cinza, 16 bits, entrelaçado) é rejeitado com erro claro:
+    screenshot do Playwright e baseline versionada são sempre RGB
+    ou RGBA de 8 bits, e formato inesperado não pode passar em
+    silêncio por uma comparação errada.
+    """
+    if dados[:8] != _ASSINATURA_PNG:
+        raise ValueError("não é um PNG (assinatura inválida)")
+    largura = altura = canais = None
+    comprimido = bytearray()
+    posicao = 8
+    while posicao + 8 <= len(dados):
+        tamanho, tipo = struct.unpack(">I4s", dados[posicao : posicao + 8])
+        corpo = dados[posicao + 8 : posicao + 8 + tamanho]
+        if len(corpo) != tamanho:
+            raise ValueError(f"PNG truncado no bloco {tipo!r}")
+        crc = dados[posicao + 8 + tamanho : posicao + 12 + tamanho]
+        if len(crc) != 4 or struct.unpack(">I", crc)[0] != binascii.crc32(tipo + corpo):
+            raise ValueError(f"PNG com CRC inválido no bloco {tipo!r}")
+        if tipo == b"IHDR":
+            largura, altura, bits, tipo_cor, compressao, filtro, entrelace = (
+                struct.unpack(">IIBBBBB", corpo)
+            )
+            if bits != 8 or tipo_cor not in _CANAIS_POR_TIPO:
+                raise ValueError(
+                    f"PNG fora do suportado: {bits} bits, tipo de cor {tipo_cor} "
+                    "(esperado RGB/RGBA de 8 bits)"
+                )
+            if compressao != 0 or filtro != 0 or entrelace != 0:
+                raise ValueError(
+                    "PNG fora do suportado: compressão, filtro ou "
+                    "entrelaçamento não padrão"
+                )
+            canais = _CANAIS_POR_TIPO[tipo_cor]
+        elif tipo == b"IDAT":
+            comprimido += corpo
+        elif tipo == b"IEND":
+            break
+        posicao += 12 + tamanho
+    if largura is None or altura is None or canais is None or not comprimido:
+        raise ValueError("PNG sem IHDR ou sem IDAT")
+    passo = largura * canais
+    esperado = altura * (passo + 1)
+    # Teto no tamanho descomprimido: o esperado é conhecido pelo IHDR,
+    # então nada além dele é aceito (sem bomba de descompressão).
+    descompressor = zlib.decompressobj()
+    bruto = descompressor.decompress(bytes(comprimido), esperado + 1)
+    if len(bruto) != esperado or not descompressor.eof or descompressor.unused_data:
+        raise ValueError(
+            f"PNG com {len(bruto)} bytes de pixels, esperado {esperado}"
+        )
+    pixels = bytearray(altura * passo)
+    anterior = bytearray(passo)
+    for linha_indice in range(altura):
+        inicio = linha_indice * (passo + 1)
+        filtro = bruto[inicio]
+        linha = bytearray(bruto[inicio + 1 : inicio + 1 + passo])
+        if filtro == 0:
+            pass
+        elif filtro == 1:  # Sub: soma o pixel reconstruído à esquerda
+            for i in range(canais, passo):
+                linha[i] = (linha[i] + linha[i - canais]) & 0xFF
+        elif filtro == 2:  # Up: soma o pixel da linha anterior
+            for i in range(passo):
+                linha[i] = (linha[i] + anterior[i]) & 0xFF
+        elif filtro == 3:  # Average: média de esquerda e acima
+            for i in range(passo):
+                esquerda = linha[i - canais] if i >= canais else 0
+                linha[i] = (linha[i] + ((esquerda + anterior[i]) >> 1)) & 0xFF
+        elif filtro == 4:  # Paeth
+            for i in range(passo):
+                esquerda = linha[i - canais] if i >= canais else 0
+                acima = anterior[i]
+                diagonal = anterior[i - canais] if i >= canais else 0
+                estimativa = esquerda + acima - diagonal
+                dist_esquerda = abs(estimativa - esquerda)
+                dist_acima = abs(estimativa - acima)
+                dist_diagonal = abs(estimativa - diagonal)
+                if dist_esquerda <= dist_acima and dist_esquerda <= dist_diagonal:
+                    preditor = esquerda
+                elif dist_acima <= dist_diagonal:
+                    preditor = acima
+                else:
+                    preditor = diagonal
+                linha[i] = (linha[i] + preditor) & 0xFF
+        else:
+            raise ValueError(f"filtro PNG desconhecido: {filtro}")
+        pixels[linha_indice * passo : (linha_indice + 1) * passo] = linha
+        anterior = linha
+    return largura, altura, canais, bytes(pixels)
+
+
+def _diff_ratio(atual: bytes, baseline: bytes) -> float:
+    largura_a, altura_a, canais_a, pixels_a = _decodificar_png(atual)
+    largura_b, altura_b, canais_b, pixels_b = _decodificar_png(baseline)
+    if (largura_a, altura_a) != (largura_b, altura_b):
         return 1.0
-    diff = ImageChops.difference(img_atual, img_base).convert("L")
-    histograma = diff.histogram()
-    diferentes = sum(histograma[25:])  # ignora ruído de antialiasing leve
-    return diferentes / (img_atual.size[0] * img_atual.size[1])
+    diferentes = 0
+    total = largura_a * altura_a
+    for indice in range(total):
+        base_a = indice * canais_a
+        base_b = indice * canais_b
+        # Alfa ignorado, como no convert("RGB") anterior. Luminância
+        # ITU-R 601-2 na mesma aritmética de ponto fixo do Pillow
+        # ((R*19595 + G*38470 + B*7471 + 0x8000) >> 16), para o limiar
+        # classificar exatamente os mesmos pixels que antes
+        # (histograma[25:] do ImageChops.difference).
+        luminancia = (
+            abs(pixels_a[base_a] - pixels_b[base_b]) * 19595
+            + abs(pixels_a[base_a + 1] - pixels_b[base_b + 1]) * 38470
+            + abs(pixels_a[base_a + 2] - pixels_b[base_b + 2]) * 7471
+            + 0x8000
+        ) >> 16
+        if luminancia >= 25:
+            diferentes += 1
+    return diferentes / total
 
 
 def main() -> int:
