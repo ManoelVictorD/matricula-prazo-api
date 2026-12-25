@@ -38,7 +38,7 @@ function cartaoJanela(janela, referencia) {
   bloco.appendChild(el("h4", "", janela.rotulo));
   const st = statusJanela(janela, referencia);
   const prazo = el("p", "prazo",
-    formatarData(janela.inicio) + " a " + formatarData(janela.fim) + " — " + st.rotulo.toLowerCase());
+    formatarData(janela.inicio) + " a " + formatarData(janela.fim) + ", " + st.rotulo.toLowerCase());
   bloco.appendChild(prazo);
   bloco.appendChild(el("p", "", "Sistema oficial: " + janela.sistema_oficial));
   const lista = el("ul");
@@ -91,7 +91,7 @@ function preencherFiltros() {
   const selUf = $("uf");
   const ufEscolhida = selUf.value;
   selUf.replaceChildren(new Option("Todas as UFs", ""));
-  for (const item of DADOS.ufs) selUf.appendChild(new Option(item.uf + " — " + item.nome, item.uf));
+  for (const item of DADOS.ufs) selUf.appendChild(new Option(item.uf + ", " + item.nome, item.uf));
   selUf.value = ufEscolhida;
   const selEtapa = $("etapa");
   const etapaEscolhida = selEtapa.value;

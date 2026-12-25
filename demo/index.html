@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="description" content="matricula-prazo-api: quadro de avisos da secretaria com os prazos de matrícula 2027 por UF e etapa — inscrição, resultado, confirmação e 2ª chamada, com sistema oficial, documentos, fonte e data.">
-<title>matricula-prazo-api — quadro de avisos da matrícula 2027</title>
+<meta name="description" content="matricula-prazo-api: quadro de avisos da secretaria com os prazos de matrícula 2027 por UF e etapa: inscrição, resultado, confirmação e 2ª chamada, com sistema oficial, documentos, fonte e data.">
+<title>matricula-prazo-api: quadro de avisos da matrícula 2027</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
@@ -21,13 +21,13 @@
   <div class="etiqueta" aria-hidden="true">MOCHILA · 2027</div>
   <h1>Quadro de avisos da secretaria</h1>
   <p class="subtitulo">Matrícula 2027 não tem calendário nacional: cada estado tem sistema, etapa e prazo
-  próprios — e quem perde a confirmação presencial perde a vaga. Aqui está o prazo do seu estado,
+  próprios, e quem perde a confirmação presencial perde a vaga. Aqui está o prazo do seu estado,
   com fonte e data. Estado sem fonte confirmada aparece como <strong>sem dado confirmado</strong>:
   prazo inventado não entra neste quadro.</p>
   <div class="contadores" aria-label="Resumo da base">
-    <div><strong id="contador-ufs">–</strong><span>UFs no quadro</span></div>
-    <div><strong id="contador-confirmadas">–</strong><span>com dado confirmado</span></div>
-    <div><strong id="contador-janelas">–</strong><span>janelas com fonte</span></div>
+    <div><strong id="contador-ufs">-</strong><span>UFs no quadro</span></div>
+    <div><strong id="contador-confirmadas">-</strong><span>com dado confirmado</span></div>
+    <div><strong id="contador-janelas">-</strong><span>janelas com fonte</span></div>
   </div>
 </header>
 
@@ -35,7 +35,7 @@
 <main id="conteudo">
 <div class="faixa" role="note">
   <strong>Aviso da secretaria:</strong> confira sempre na secretaria estadual de Educação da sua UF e
-  na escola — o calendário pode mudar por portaria. Esta página roda <strong>só no seu
+  na escola, o calendário pode mudar por portaria. Esta página roda <strong>só no seu
   navegador</strong>, nada é enviado nem gravado.
 </div>
   <section class="filtros" aria-labelledby="titulo-filtros">
@@ -54,33 +54,33 @@
            script repopula a partir dos dados, preservando a escolha. -->
       <label>UF <select id="uf">
           <option value="">Todas as UFs</option>
-          <option value="AC">AC — Acre</option>
-          <option value="AL">AL — Alagoas</option>
-          <option value="AM">AM — Amazonas</option>
-          <option value="AP">AP — Amapá</option>
-          <option value="BA">BA — Bahia</option>
-          <option value="CE">CE — Ceará</option>
-          <option value="DF">DF — Distrito Federal</option>
-          <option value="ES">ES — Espírito Santo</option>
-          <option value="GO">GO — Goiás</option>
-          <option value="MA">MA — Maranhão</option>
-          <option value="MG">MG — Minas Gerais</option>
-          <option value="MS">MS — Mato Grosso do Sul</option>
-          <option value="MT">MT — Mato Grosso</option>
-          <option value="PA">PA — Pará</option>
-          <option value="PB">PB — Paraíba</option>
-          <option value="PE">PE — Pernambuco</option>
-          <option value="PI">PI — Piauí</option>
-          <option value="PR">PR — Paraná</option>
-          <option value="RJ">RJ — Rio de Janeiro</option>
-          <option value="RN">RN — Rio Grande do Norte</option>
-          <option value="RO">RO — Rondônia</option>
-          <option value="RR">RR — Roraima</option>
-          <option value="RS">RS — Rio Grande do Sul</option>
-          <option value="SC">SC — Santa Catarina</option>
-          <option value="SE">SE — Sergipe</option>
-          <option value="SP">SP — São Paulo</option>
-          <option value="TO">TO — Tocantins</option>
+          <option value="AC">AC, Acre</option>
+          <option value="AL">AL, Alagoas</option>
+          <option value="AM">AM, Amazonas</option>
+          <option value="AP">AP, Amapá</option>
+          <option value="BA">BA, Bahia</option>
+          <option value="CE">CE, Ceará</option>
+          <option value="DF">DF, Distrito Federal</option>
+          <option value="ES">ES, Espírito Santo</option>
+          <option value="GO">GO, Goiás</option>
+          <option value="MA">MA, Maranhão</option>
+          <option value="MG">MG, Minas Gerais</option>
+          <option value="MS">MS, Mato Grosso do Sul</option>
+          <option value="MT">MT, Mato Grosso</option>
+          <option value="PA">PA, Pará</option>
+          <option value="PB">PB, Paraíba</option>
+          <option value="PE">PE, Pernambuco</option>
+          <option value="PI">PI, Piauí</option>
+          <option value="PR">PR, Paraná</option>
+          <option value="RJ">RJ, Rio de Janeiro</option>
+          <option value="RN">RN, Rio Grande do Norte</option>
+          <option value="RO">RO, Rondônia</option>
+          <option value="RR">RR, Roraima</option>
+          <option value="RS">RS, Rio Grande do Sul</option>
+          <option value="SC">SC, Santa Catarina</option>
+          <option value="SE">SE, Sergipe</option>
+          <option value="SP">SP, São Paulo</option>
+          <option value="TO">TO, Tocantins</option>
         </select></label>
             <label>Etapa <select id="etapa">
           <option value="">Todas as etapas</option>
@@ -102,7 +102,7 @@
   <section aria-labelledby="titulo-quadro">
     <h2 id="titulo-quadro" class="titulo-quadro">Avisos por estado</h2>
     <div id="quadro" class="quadro" aria-busy="true"><article class="cartao estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-cartao" aria-hidden="true"></div><p>Carregando os avisos do quadro…</p></article></div>
-    <p id="vazio" class="vazio" data-estado="vazio" hidden>Nenhum aviso para esse filtro. Troque a UF ou a etapa — ou
+    <p id="vazio" class="vazio" data-estado="vazio" hidden>Nenhum aviso para esse filtro. Troque a UF ou a etapa, ou
     confira direto na secretaria estadual de Educação.</p>
   </section>
 
@@ -115,7 +115,7 @@
     repositório.</p>
   </section>
 </main>
-<footer>matricula-prazo-api · dados <span id="versao-dados">–</span> · nenhum dado sai desta página</footer>
+<footer>matricula-prazo-api · dados <span id="versao-dados">-</span> · nenhum dado sai desta página</footer>
 <script src="app.js"></script>
 <div class="sr-only" aria-live="polite" id="avisos"></div>
 </body>
