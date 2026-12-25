@@ -62,7 +62,7 @@ def test_demo_cls_selects_pre_renderizados_e_resumo_reservado():
     css = (DEMO / "styles.css").read_text(encoding="utf-8")
     demo = json.loads((DEMO / "demo-data.json").read_text(encoding="utf-8"))
     for item in demo["ufs"]:
-        assert f'<option value="{item["uf"]}">{item["uf"]} — {item["nome"]}</option>' in html
+        assert f'<option value="{item["uf"]}">{item["uf"]}, {item["nome"]}</option>' in html
     for etapa in demo["etapas"]:
         assert f'<option value="{etapa["slug"]}">{etapa["nome"]}</option>' in html
     assert "replaceChildren" in js and "ufEscolhida" in js and "etapaEscolhida" in js
