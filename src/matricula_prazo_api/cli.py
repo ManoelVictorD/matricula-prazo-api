@@ -11,6 +11,24 @@ from .core.dados import etapas, metadados, ufs
 from .core.matricula import EntradaInvalida, consultar_prazos, metodologia
 
 
+# ESP-10 (2026-12-28): prazo de drenagem do uvicorn ao receber
+# SIGTERM ou SIGINT, igual na CLI e no Dockerfile. A consulta roda
+# sobre a base versionada em memória, sem chamada externa, então 15
+# segundos terminam a resposta em andamento sem segurar a troca de
+# versão.
+PRAZO_DRENAGEM_SEGUNDOS = 15
+
+
+def opcoes_do_servidor(porta: int) -> dict[str, object]:
+    """Opções aprovadas do uvicorn, incluindo a drenagem graciosa."""
+    return {
+        "factory": True,
+        "host": "127.0.0.1",
+        "port": porta,
+        "timeout_graceful_shutdown": PRAZO_DRENAGEM_SEGUNDOS,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="matricula-prazo-api",
@@ -69,9 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.comando == "servidor":
         import uvicorn
 
-        uvicorn.run(
-            "matricula_prazo_api.app:create_app", factory=True, host="127.0.0.1", port=args.porta
-        )
+        uvicorn.run("matricula_prazo_api.app:create_app", **opcoes_do_servidor(args.porta))
         return 0
     parser.print_help()
     return 0

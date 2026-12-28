@@ -62,4 +62,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 # O servidor escuta em 0.0.0.0 dentro do container (o CLI local usa 127.0.0.1).
 # Chave e canais via variáveis de ambiente — nunca na imagem (B5).
-CMD ["python", "-m", "uvicorn", "matricula_prazo_api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "matricula_prazo_api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--timeout-graceful-shutdown", "15"]
