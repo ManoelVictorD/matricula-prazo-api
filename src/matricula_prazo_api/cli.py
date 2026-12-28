@@ -10,7 +10,6 @@ from datetime import date
 from .core.dados import etapas, metadados, ufs
 from .core.matricula import EntradaInvalida, consultar_prazos, metodologia
 
-
 # ESP-10 (2026-12-28): prazo de drenagem do uvicorn ao receber
 # SIGTERM ou SIGINT, igual na CLI e no Dockerfile. A consulta roda
 # sobre a base versionada em memória, sem chamada externa, então 15
