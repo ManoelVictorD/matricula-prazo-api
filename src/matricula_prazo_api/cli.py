@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from datetime import date
+from typing import Any
 
 from .core.dados import etapas, metadados, ufs
 from .core.matricula import EntradaInvalida, consultar_prazos, metodologia
@@ -18,7 +19,7 @@ from .core.matricula import EntradaInvalida, consultar_prazos, metodologia
 PRAZO_DRENAGEM_SEGUNDOS = 15
 
 
-def opcoes_do_servidor(porta: int) -> dict[str, object]:
+def opcoes_do_servidor(porta: int) -> dict[str, Any]:
     """Opções aprovadas do uvicorn, incluindo a drenagem graciosa."""
     return {
         "factory": True,
