@@ -149,6 +149,7 @@ def test_config_do_ambiente(monkeypatch):
         Config.do_ambiente()
         raise AssertionError("prod sem chave deveria falhar (fail-closed)")
     except RuntimeError:
+        # Esperado: producao sem chave nao sobe (fail-closed sob teste).
         pass
     monkeypatch.setenv("MATRICULA_API_KEY", "chave")
     monkeypatch.setenv("MATRICULA_RATE_LIMIT_PER_MINUTE", "abc")

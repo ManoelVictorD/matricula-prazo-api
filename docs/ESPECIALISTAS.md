@@ -126,3 +126,31 @@ Base relida no remoto antes da edição: `9f42cf8a399a` (`9f42cf8a399a1df73f5221
 ## Vereditos da frente B, 2026-12-28, para os prazos de matrícula
 
 Base: `4011aa2321f774ea1040badf57e806800eb29a63`, relida no remoto. Nesta API de calendário escolar, a passada fechou a drenagem de 15 segundos nos dois caminhos de subida, CLI e contêiner, com teste relendo ambos (ESP-10); registrou a construção aprovada da imagem e da API com achados triados (ESP-12); indicou o encarregado do artigo 41 pelo fluxo de consulta pública sem dado de família (ESP-13); e provou a consulta por estado e etapa com lista de verificação, incluindo o estado sem dado que não ganha prazo inventado (ESP-14). Sem superfície, nomeado: desktop Electron (ESP-08), firmware ou aparelho (ESP-09) e redirecionamento controlado por parâmetro, ausente na busca do código da API e da demonstração (ESP-11).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Quadro de avisos sem imagem de conteúdo |
+| ESP-16 título por vista | PASSA | Título descritivo da demonstração conferido |
+| ESP-17 exceção não ignorada | PASSA | Limpezas de rota da QA registram aviso |
+| ESP-18 ambiente documentado | PASSA | .env.example completado, proteção já existia |
+| ESP-19 revisão de dependência | PASSA | Conferida no workflow, severidade alta |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Calendário por fonte oficial, sem modelo |
+
+O quadro de avisos da demonstração é texto e tabela de prazos, sem
+imagem de conteúdo: nenhum elemento de imagem para srcset e sizes
+(ESP-15). O título da demonstração já nomeia o quadro de avisos da
+matrícula 2027, único na vista única (ESP-16). As duas limpezas de
+rota da QA visual que engoliam o erro agora registram aviso com nome
+da ferramenta e mensagem (ESP-17). O .env.example foi completado com
+o caminho alternativo dos dados e as variáveis das ferramentas de
+verificação, sem valor real, e a proteção no .gitignore já estava
+posta (ESP-18). O workflow próprio de revisão de dependência foi
+conferido no conteúdo: só em pull request, ação fixada por SHA
+completo e bloqueio em severidade alta (ESP-19). O critério de
+chamado do SLO trata da data divergente da fonte oficial e do prazo
+inventado para UF sem dado (ESP-20). Os prazos vêm de fonte oficial
+versionada por UF e etapa, sem treino e sem inferência, portanto sem
+esquema de dados de modelo neste repo (ESP-21).
