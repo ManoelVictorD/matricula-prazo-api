@@ -154,3 +154,7 @@ chamado do SLO trata da data divergente da fonte oficial e do prazo
 inventado para UF sem dado (ESP-20). Os prazos vêm de fonte oficial
 versionada por UF e etapa, sem treino e sem inferência, portanto sem
 esquema de dados de modelo neste repo (ESP-21).
+
+## ESP-01 Produto, passada de 30/12/2026
+
+Base relida no remoto antes da edição: `f0022d7f5c1d` (`f0022d7f5c1d6d02b2ff807b5fafdac8dc5d8301`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: análise conjunta de escolha com atributos e níveis reais deste produto, perfis completos combinados, proibição declarada antes de montar os perfis, tarefa de escolha com opção de não escolher nenhum, hipótese registrada antes da coleta, amostra alvo declarada como estimativa, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo e teste real de compra. Registro declarado NÃO executado e sem coleta até rodar; nenhum número, demanda, preferência ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
