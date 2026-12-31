@@ -142,3 +142,32 @@ Hipótese declarada antes da coleta: a revisão a cada mudança oficial com font
 Amostra alvo: estimativa de planejamento: 25 pessoas válidas do perfil acima, antes de ler qualquer utilidade. É estimativa de planejamento declarada como estimativa, não contagem de gente já ouvida.
 Leitura, só depois da coleta: utilidades parciais por nível de cada atributo e importância relativa de cada atributo calculadas das escolhas, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com custo de construir e manter cada nível e com teste real de compra, porque escolha declarada em tarefa não é compra.
 Registro: análise NÃO executada até 30/12/2026, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+## Priorização MoSCoW por prazo fixo, 31/12/2026
+
+Prazo fechado nomeado: a API de prazos de matrícula publicada com as janelas confirmadas por fonte oficial e o quadro de avisos de demonstração no ar, fechada em quatro semanas contadas da abertura do ciclo de entrega. A data desse marco não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada aqui como fato: o marco é a entrega do próprio produto, e a classificação vale para esse prazo.
+
+Repartição do esforço do prazo: Must Have com 57 por cento, abaixo do teto de sessenta por cento; Should Have com 23 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+### Must Have, sem o qual a entrega não sai neste prazo
+
+- fonte oficial e data em cada prazo publicado, por UF e por etapa do processo: prazo sem fonte vira boato e a família pode perder a vaga confiando nele; sem fonte a entrega perde o sentido.
+- UF sem confirmação marcada como sem dado confirmado, sem nenhuma data estimada ou inventada: inventar janela de matrícula é o erro mais grave possível aqui, porque a confirmação presencial perdida custa a vaga.
+- aviso visível para conferir na secretaria estadual de Educação e na escola, porque o calendário muda por portaria: sem esse aviso a API passa certeza que não tem, e a responsabilidade pelo prazo é do órgão oficial.
+
+### Should Have, importante e cortável se o prazo apertar
+
+- webhook assinado de abertura e fechamento de janela para quem integra: poupa consulta periódica do integrador, mas a consulta direta já entrega o prazo com fonte.
+- cache com ETag e limite de consultas declarado por chave: protege o serviço em época de pico de matrícula, sem mudar o conteúdo entregue.
+
+### Could Have, contingência em torno de vinte por cento do esforço
+
+- cobertura das etapas de segunda chamada e transferência onde a fonte confirmar: completa o calendário das UFs já confirmadas e usa a contingência do prazo sem inventar dado.
+- auditoria de consultas sem dado pessoal, para provar o que foi respondido: ajuda a investigar divergência com a fonte oficial depois da publicação.
+
+### Won't Have this time, exclusão registrada para este prazo
+
+- garantia de vaga ou inscrição feita em nome da família: exclusão registrada para este prazo: a API informa prazo com fonte, não matricula ninguém, e prometer vaga seria falso e ilegal.
+- prazo estimado por semelhança com ano anterior para UF sem fonte: exclusão registrada para este prazo: estimativa disfarçada de prazo coloca a vaga da criança em risco e quebra a regra de honestidade do dado.
+
+Portaria nova no meio do ciclo atualiza o dado com fonte e não move a data do marco; o que cede é cobertura desejável, nunca a honestidade do prazo. Reclassificação só com registro datado nesta seção, e item excluído não retorna de forma informal.
