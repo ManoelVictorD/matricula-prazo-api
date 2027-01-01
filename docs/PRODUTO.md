@@ -171,3 +171,43 @@ Repartição do esforço do prazo: Must Have com 57 por cento, abaixo do teto de
 - prazo estimado por semelhança com ano anterior para UF sem fonte: exclusão registrada para este prazo: estimativa disfarçada de prazo coloca a vaga da criança em risco e quebra a regra de honestidade do dado.
 
 Portaria nova no meio do ciclo atualiza o dado com fonte e não move a data do marco; o que cede é cobertura desejável, nunca a honestidade do prazo. Reclassificação só com registro datado nesta seção, e item excluído não retorna de forma informal.
+
+## Pontuação RICE e OKR, 01/01/2027
+
+### Pontuação RICE das iniciativas candidatas (A198)
+
+Prazo de matrícula errado custa a vaga, então a ordem das candidatas premia cobertura com fonte e aviso a tempo, e pune qualquer atalho que pareça dado sem ser. Alcance aqui é consulta estimada na janela de matrícula, declarada como cenário e não como tráfego medido.
+
+Período nomeado: janela de matrícula. Alcance em consultas estimadas no cenário de planejamento da janela: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| aviso de janela fechando por UF e etapa para quem integra a API | 2800 | 2 | 80 por cento | 1 | 4480 |
+| ampliação das UFs com janela confirmada, sempre com fonte oficial e data | 5000 | 3 | 50 por cento | 2 | 3750 |
+| cobertura de segunda chamada e transferência nas UFs já confirmadas | 3200 | 2 | 80 por cento | 1,5 | 3413,3 |
+| nova tentativa com fila e prova de entrega do webhook assinado | 900 | 1 | 80 por cento | 1 | 720 |
+| relatório de divergência quando a fonte oficial muda um prazo já publicado | 700 | 1 | 50 por cento | 0,5 | 700 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- aviso de janela fechando por UF e etapa para quem integra a API: chegar antes do fechamento é a diferença entre vaga garantida e fila de espera.
+- ampliação das UFs com janela confirmada, sempre com fonte oficial e data: cada UF confirmada tira famílias do escuro, e confirmar exige fonte, não pressa.
+- cobertura de segunda chamada e transferência nas UFs já confirmadas: quem perdeu a primeira chamada ainda tem caminho, se souber a data certa.
+- nova tentativa com fila e prova de entrega do webhook assinado: aviso perdido em falha de rede do integrador vira prazo perdido para a família.
+- relatório de divergência quando a fonte oficial muda um prazo já publicado: portaria nova precisa aparecer como mudança, não como troca silenciosa.
+
+Ordenação resultante: 1º aviso de janela fechando por UF e etapa para quem integra a API (4480); 2º ampliação das UFs com janela confirmada, sempre com fonte oficial e data (3750); 3º cobertura de segunda chamada e transferência nas UFs já confirmadas (3413,3); 4º nova tentativa com fila e prova de entrega do webhook assinado (720); 5º relatório de divergência quando a fonte oficial muda um prazo já publicado (700). Limiar de corte deste ciclo: pontuação de 3400 ou mais entra no próximo ciclo, o que seleciona 3 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo (A202)
+
+O rumo do ciclo é nenhuma família perder vaga por prazo sem fonte ou por janela que fechou sem aviso. Cobertura maior com data inventada é pior que cobertura menor honesta, e o objetivo foi escrito para deixar isso impossível de esquecer.
+
+Ciclo declarado: janela de matrícula de 2027. Objetivo qualitativo: nenhuma família perde a vaga por prazo sem fonte oficial ou por janela que fechou sem aviso a tempo.
+
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje, e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: UFs com janela confirmada por fonte, ou rechecadas e marcadas sem dado confirmado. Partida: 6 UFs confirmadas e 21 sem dado confirmado, de 27 no total. Meta: 12 UFs confirmadas com fonte, e 27 de 27 rechecadas com registro datado. Evidência: base de dados versionada com fonte e data por UF.
+- Resultado-chave 2: etapas do processo com fonte e data nas UFs confirmadas. Partida: 6 etapas nomeadas: inscrição, pré-matrícula, rematrícula, resultado, confirmação e segunda chamada. Meta: 6 de 6 etapas com fonte e data onde a UF estiver confirmada. Evidência: auditoria automática da base publicada por versão de dados.
+- Resultado-chave 3: prazos publicados com fonte oficial e data preenchidas. Partida: regra declarada de fonte e data em cada prazo, sem contagem publicada por versão. Meta: 100 por cento dos prazos com fonte e data, contados a cada versão. Evidência: contagem automática publicada junto da versão dos dados.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
